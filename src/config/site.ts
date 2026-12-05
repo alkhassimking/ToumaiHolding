@@ -1,44 +1,42 @@
 /**
- * Central site configuration — the single source of truth for the domain,
- * brand, legal identity and contact details. Change values here only.
+ * Central site configuration — single source of truth for the domain,
+ * brand, legal identity, contact details and social links.
+ * Legal data: management brief of 05/12/2026 ("Section 1").
  */
 
 export const SITE_URL = "https://toumai.td";
 
 export const BRAND = {
-  /** Primary public brand */
+  /** Public brand — always "TOUMAI" in public-facing content. */
   name: "TOUMAI",
   nameAr: "توماي",
-  /** Corporate group name */
+  /** Group name, used only in historical / corporate context. */
   group: "Toumai Holding",
   groupAr: "توماي القابضة",
-  /** Previous public identity, kept for the historical record */
-  previousName: "Toumai Holding",
   previousDomain: "toumaiholding.com",
-  tagline: "One Brand. One Ecosystem. One Digital Future.",
 } as const;
 
-/** Legal identity — taken from the RCCM extract and ANIE certificate. */
 export const LEGAL = {
-  name: "TOUMAI HOLDING CAPITAL SA",
-  form: {
-    fr: "Société anonyme pluripersonnelle",
-    en: "Public limited company (société anonyme pluripersonnelle)",
-    ar: "شركة مساهمة متعددة المساهمين",
-  },
-  capital: "10 000 000 FCFA",
+  /** Legal company name — use only in legal / corporate disclosures. */
+  name: "TOUMAI HOLDING CAPITAL",
+  /** Legal form, from the RCCM extract (société anonyme pluripersonnelle). */
+  form: { fr: "Société anonyme (SA)", en: "Public limited company (SA)", ar: "شركة مساهمة (SA)" },
   rccm: "TD-NDJ-01-2026-B14-00066",
   nif: "9070154M",
   address: {
-    street: "Quartier Diguel",
-    locality: "N'Djamena",
+    full: "Rue 2ème Voie de Contournement, Diguel, 2ème Carré du 8ème Arrondissement, 270108 · N’Djamena · Tchad",
+    street: "Rue 2ème Voie de Contournement, Diguel, 2ème Carré du 8ème Arrondissement",
+    postalCode: "270108",
+    locality: "N’Djamena",
     country: "TD",
-    countryName: { fr: "Tchad", en: "Chad", ar: "تشاد" },
   },
-  representative: {
-    name: "Alkhassim Mahamat Zene",
-    title: { fr: "Administrateur", en: "Director (Administrateur)", ar: "المدير (Administrateur)" },
-  },
+  /**
+   * Registered business activity — original official wording (RCCM).
+   * Shown verbatim in the legal section; professional translations of it
+   * live in the content dictionaries (`activity.statement`).
+   */
+  registeredActivity:
+    "Gestion et participations des investissements, prise, acquisition, détention, gestion et administration de participations dans des sociétés et entreprises, notamment.",
 } as const;
 
 export const CONTACT = {
@@ -49,25 +47,25 @@ export const CONTACT = {
   ],
 } as const;
 
-/** Hosting provider, shown in the legal notice. */
 export const HOSTING = {
   name: "Cloudflare, Inc. (Cloudflare Pages)",
   address: "101 Townsend St, San Francisco, CA 94107, USA",
-  url: "https://www.cloudflare.com",
 } as const;
 
+/** Official social media destinations (as published on the previous site). */
 export const SOCIAL_LINKS = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/toumai-holding/", icon: "Linkedin" },
-  { label: "X", href: "https://twitter.com/toumaiholding", icon: "X" },
-  { label: "Facebook", href: "https://www.facebook.com/share/1CjbbdRL95/?mibextid=wwXIfr", icon: "Facebook" },
-  { label: "Instagram", href: "https://instagram.com/toumaiholding", icon: "Instagram" },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/toumai-holding/" },
+  { id: "x", label: "X", href: "https://x.com/toumaiholding" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/share/1CjbbdRL95/?mibextid=wwXIfr" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/toumaiholding" },
 ] as const;
 
 export const ASSETS = {
-  logo: "/logos/toumai-logo.webp",
-  logoPng: "/logos/Toumai Holding.png",
-  ogImage: "/og-image.png",
-  version: "20261205",
+  /** Transparent official logo (white & gold), for dark backgrounds. */
+  logo: "/brand/toumai-symbol.webp",
+  logoPng: "/brand/toumai-symbol.png",
+  /** Open Graph image per language: /brand/og-{locale}.jpg */
+  version: "20261205b",
 } as const;
 
-export const THEME_COLOR = "#d4af37";
+export const THEME_COLOR = "#0a0907";

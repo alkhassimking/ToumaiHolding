@@ -1,39 +1,23 @@
-import type { Locale, Translations } from "./types";
-import en from "./locales/en";
-import fr from "./locales/fr";
-import ar from "./locales/ar";
+import type { Dictionary, Locale, PageKey } from "./types";
+import fr from "./dictionaries/fr";
+import ar from "./dictionaries/ar";
+import en from "./dictionaries/en";
 import { SITE_URL } from "@/config/site";
 
-export type { Locale, Translations };
+export type { Dictionary, Locale, PageKey };
 
-/** French is the default language and is served at the root ("/"). */
+/** Default language for visitors without a detectable preference. */
 export const defaultLocale: Locale = "fr";
-
-/** Display order in the language selector. */
 export const locales: Locale[] = ["fr", "ar", "en"];
 
-/** Locales served under a prefix (/ar, /en). */
-export const prefixedLocales: Locale[] = locales.filter((l) => l !== defaultLocale);
+export const localeShort: Record<Locale, string> = { fr: "FR", ar: "ع", en: "EN" };
+export const ogLocales: Record<Locale, string> = { fr: "fr_TD", ar: "ar_TD", en: "en_US" };
 
-export const localeNames: Record<Locale, string> = {
-  fr: "FR",
-  ar: "عربي",
-  en: "EN",
-};
+const dictionaries: Record<Locale, Dictionary> = { fr, ar, en };
 
-export const localeLabels: Record<Locale, string> = {
-  fr: "Français",
-  ar: "العربية",
-  en: "English",
-};
-
-export const ogLocales: Record<Locale, string> = {
-  fr: "fr_TD",
-  ar: "ar_TD",
-  en: "en_US",
-};
-
-export const translations: Record<Locale, Translations> = { en, fr, ar };
+export function getDictionary(locale: Locale): Dictionary {
+  return dictionaries[locale];
+}
 
 export function getDir(locale: Locale): "ltr" | "rtl" {
   return locale === "ar" ? "rtl" : "ltr";
@@ -43,14 +27,34 @@ export function isLocale(value: string): value is Locale {
   return (locales as string[]).includes(value);
 }
 
-/**
- * Builds the path of a page in a given language.
- * `path` is locale-free and starts with "/" ("/", "/ventures/", "/legal/").
- */
+/** Locale-free page paths (trailing slash). */
+export const PAGE_PATHS: Record<PageKey, string> = {
+  home: "/",
+  about: "/about/",
+  group: "/group/",
+  industries: "/industries/",
+  ecosystem: "/ecosystem/",
+  innovation: "/innovation/",
+  investment: "/investment/",
+  partnerships: "/partnerships/",
+  academy: "/academy/",
+  news: "/news/",
+  careers: "/careers/",
+  contact: "/contact/",
+  legal: "/legal/",
+  privacy: "/privacy/",
+  terms: "/terms/",
+  cookies: "/cookies/",
+};
+
+/** "/fr/about/" for (fr, "/about/"). */
 export function localePath(locale: Locale, path = "/"): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
-  if (locale === defaultLocale) return clean;
-  return clean === "/" ? `/${locale}/` : `/${locale}${clean}`;
+  return `/${locale}${clean}`;
+}
+
+export function pageHref(locale: Locale, page: PageKey): string {
+  return localePath(locale, PAGE_PATHS[page]);
 }
 
 export function localeUrl(locale: Locale, path = "/"): string {
@@ -59,12 +63,9 @@ export function localeUrl(locale: Locale, path = "/"): string {
 
 /** Removes the language prefix from a pathname. */
 export function stripLocale(pathname: string): string {
-  const parts = pathname.split("/");
-  if (parts[1] && isLocale(parts[1]) && parts[1] !== defaultLocale) {
-    const rest = "/" + parts.slice(2).join("/");
-    return rest === "/" ? "/" : rest;
-  }
-  return pathname || "/";
+  const m = pathname.match(/^\/(fr|ar|en)(\/.*)?$/);
+  if (!m) return pathname || "/";
+  return m[2] || "/";
 }
 
 /** Simple "{name}" placeholder replacement. */

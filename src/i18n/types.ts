@@ -1,179 +1,219 @@
-export type Locale = "en" | "fr" | "ar";
+export type Locale = "fr" | "ar" | "en";
 
-export interface Translations {
-  meta: {
-    title: string;
-    description: string;
-    keywords: string[];
+export type PageKey =
+  | "home"
+  | "about"
+  | "group"
+  | "industries"
+  | "ecosystem"
+  | "innovation"
+  | "investment"
+  | "partnerships"
+  | "academy"
+  | "news"
+  | "careers"
+  | "contact"
+  | "legal"
+  | "privacy"
+  | "terms"
+  | "cookies";
+
+export type ClusterId = "finance" | "infrastructure" | "mobility" | "technology" | "commerce" | "education";
+
+/** Relationship of a venture with the parent company (set only when confirmed). */
+export type Relationship = "ecosystem" | "subsidiary" | "participation" | "brand" | "project";
+
+export interface TitledText {
+  title: string;
+  body: string;
+}
+
+export interface PageMeta {
+  /** <title> without brand suffix and meta description */
+  title: string;
+  description: string;
+  /** Visible page header */
+  kicker: string;
+  heading: string;
+  lead: string;
+}
+
+export interface Dictionary {
+  langName: string;
+  meta: { siteTitle: string; siteDescription: string; ogAlt: string };
+  ui: {
+    skip: string;
+    menu: string;
+    close: string;
+    language: string;
+    suggest: string;
+    suggestAction: string;
+    dismiss: string;
+    learnMore: string;
+    visitSite: string;
+    viewAll: string;
+    backTo: string;
+    websiteSoon: string;
+    domainPending: string;
+    explore: string;
+    contactUs: string;
+    email: string;
+    phone: string;
+    address: string;
+    breadcrumbHome: string;
+    externalLink: string;
   };
   nav: {
-    about: string;
-    ecosystem: string;
-    mission: string;
-    activities: string;
-    academy: string;
-    partnership: string;
-    partnerWithUs: string;
-    skipToContent: string;
     home: string;
-    openMenu: string;
-    closeMenu: string;
-    mainNav: string;
-    mobileNav: string;
-    scrollDown: string;
-    ventures: string;
+    groupMenu: string;
+    groupMenuIntro: string;
+    activityMenu: string;
+    activityMenuIntro: string;
+    companiesMenu: string;
+    pages: Record<PageKey, string>;
   };
-  hero: {
-    welcome: string;
-    brandName: string;
-    slogan: string;
-    description: string;
-    cta: string;
+  pages: Record<PageKey, PageMeta>;
+  home: {
+    heroKicker: string;
+    heroTitle: string;
+    heroLead: string;
+    heroPrimary: string;
+    heroSecondary: string;
+    heroLegal: string;
+    pillars: TitledText[];
+    groupTitle: string;
+    groupLead: string;
+    ecosystemTitle: string;
+    ecosystemLead: string;
+    industriesTitle: string;
+    industriesLead: string;
+    originTitle: string;
+    originBody: string;
+    originMap: string;
+    chad: string;
+    academyTitle: string;
+    academyBody: string;
+    ctaTitle: string;
+    ctaBody: string;
   };
-  ecosystem: {
-    label: string;
+  activity: {
     title: string;
-    subtitle: string;
-    clickToVisit: string;
-    viewAll: string;
-  };
-  ventures: {
-    metaTitle: string;
-    metaDescription: string;
-    label: string;
-    title: string;
-    subtitle: string;
-    sector: string;
-    website: string;
-    visit: string;
-    comingSoon: string;
-    domainPending: string;
-    details: string;
-    back: string;
-    partOf: string;
-    partOfBody: string;
-    contactCta: string;
+    intro: string;
+    statement: string;
+    registeredBadge: string;
+    officialWording: string;
+    cards: TitledText[];
+    parentTitle: string;
+    parentBody: string;
+    structureTitle: string;
+    structure: TitledText[];
+    note: string;
   };
   about: {
-    label: string;
-    title: string;
-    paragraph1: string;
-    paragraph2: string;
-    headquarters: string;
-    headquartersValue: string;
-    ecosystem: string;
-    ecosystemValue: string;
-    legalEntity: string;
-    investmentFocus: string;
-    investmentFocusValue: string;
-    mapLabel: string;
-    chadLabel: string;
-    mapAria: string;
+    storyTitle: string;
+    story: string[];
+    nameTitle: string;
+    nameBody: string;
+    visionTitle: string;
+    vision: string;
+    missionTitle: string;
+    mission: TitledText[];
+    valuesTitle: string;
+    values: TitledText[];
+    profileTitle: string;
+    profile: { label: string; value: string }[];
   };
-  vision: {
-    label: string;
-    title: string;
-    quote: string;
+  group: {
+    directoryTitle: string;
+    count: string;
+    clusters: Record<ClusterId, TitledText>;
+    relationship: Record<Relationship, string>;
+    profile: {
+      overview: string;
+      sector: string;
+      mission: string;
+      services: string;
+      relationship: string;
+      website: string;
+      cluster: string;
+      parentTitle: string;
+      parentBody: string;
+      siblings: string;
+      contact: string;
+    };
   };
-  mission: {
-    label: string;
-    title: string;
-    items: { title: string; description: string }[];
+  industries: { note: string; companies: string };
+  ecosystem: {
+    hub: string;
+    hubSub: string;
+    hint: string;
+    layersTitle: string;
+    layers: TitledText[];
   };
-  activities: {
-    label: string;
-    title: string;
-    subtitle: string;
-    items: string[];
+  innovation: { pillarsTitle: string; pillars: TitledText[]; principlesTitle: string; principles: TitledText[] };
+  investment: {
+    roleTitle: string;
+    roleBody: string;
+    approachTitle: string;
+    approach: TitledText[];
+    opportunitiesTitle: string;
+    opportunitiesBody: string;
+    cta: string;
   };
+  partnerships: { typesTitle: string; types: TitledText[]; principlesTitle: string; principles: string[]; cta: string };
   academy: {
-    label: string;
-    title: string;
-    subtitle: string;
-    program: string;
+    programTitle: string;
     programNote: string;
-    paragraph1: string;
-    paragraph2: string;
-    badge: string;
-    focus: { title: string; description: string }[];
+    body: string[];
+    focusTitle: string;
+    focus: TitledText[];
+    cta: string;
   };
-  why: {
-    label: string;
-    title: string;
-    subtitle: string;
-    items: { title: string; description: string }[];
+  news: { emptyTitle: string; emptyBody: string; press: string };
+  careers: {
+    whyTitle: string;
+    why: TitledText[];
+    openingsTitle: string;
+    emptyTitle: string;
+    emptyBody: string;
+    spontaneous: string;
   };
-  statistics: {
-    ventures: string;
-    headquarters: string;
-    headquartersValue: string;
-    futureVision: string;
-    africa: string;
+  contact: {
+    officeTitle: string;
+    inquiriesTitle: string;
+    inquiries: (TitledText & { subject: string })[];
+    note: string;
   };
-  partnership: {
-    label: string;
-    title: string;
-    subtitle: string;
-    description: string;
-    getInTouch: string;
-    investmentInquiry: string;
-    emailLabel: string;
-    copy: string;
-    copied: string;
+  legal: {
+    updated: string;
+    notice: {
+      intro: string;
+      publisher: string;
+      name: string;
+      brand: string;
+      form: string;
+      rccm: string;
+      nif: string;
+      address: string;
+      email: string;
+      activity: string;
+      activityNote: string;
+      hosting: string;
+      ip: TitledText;
+      history: TitledText;
+    };
+    privacy: { intro: string; sections: TitledText[] };
+    terms: { intro: string; sections: TitledText[] };
+    cookies: { intro: string; sections: TitledText[] };
   };
   footer: {
     tagline: string;
-    quickLinks: string;
-    legal: string;
-    contact: string;
-    location: string;
-    country: string;
+    groupCol: string;
+    companiesCol: string;
+    legalCol: string;
+    contactCol: string;
     rights: string;
-    privacy: string;
-    terms: string;
-    cookies: string;
-    phone: string;
-    legalNotice: string;
-    ventures: string;
-  };
-  ui: {
-    languageSelector: string;
-  };
-  legal: {
-    notice: {
-      title: string;
-      metaDescription: string;
-      intro: string;
-      publisher: string;
-      legalForm: string;
-      capital: string;
-      rccm: string;
-      nif: string;
-      headOffice: string;
-      representative: string;
-      contact: string;
-      hosting: string;
-      ip: string;
-      ipBody: string;
-      history: string;
-      historyBody: string;
-    };
-    backHome: string;
-    lastUpdated: string;
-    privacy: {
-      title: string;
-      intro: string;
-      sections: { title: string; body: string }[];
-    };
-    terms: {
-      title: string;
-      intro: string;
-      sections: { title: string; body: string }[];
-    };
-    cookies: {
-      title: string;
-      intro: string;
-      sections: { title: string; body: string }[];
-    };
+    registration: string;
+    social: string;
   };
 }

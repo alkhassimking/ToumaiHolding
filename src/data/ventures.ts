@@ -1,39 +1,40 @@
-import type { Locale } from "@/i18n/types";
+import type { Locale, ClusterId, Relationship } from "@/i18n/types";
 
 /**
- * Companies & Ventures registry.
+ * Group registry — companies, brands and ventures of the TOUMAI ecosystem.
  *
- * Add, remove, activate or update a venture by editing this list only —
- * the home ecosystem, the ventures page, venture pages, sitemap and
- * structured data are generated from it.
+ * Everything on the site is generated from this list: home, Our Group
+ * directory, profile pages, industries, ecosystem map, mega menu, footer,
+ * sitemap and structured data. See docs/VENTURES.md.
  *
- * Rules:
- * - `url`: official website. Leave `null` until the domain is officially
- *   confirmed; the card then shows without a link. Never guess a domain.
- * - `listed`: `false` keeps the venture in the registry without showing it
- *   anywhere on the site.
- * - `logo`: path under /public, or `null` to show a neutral monogram until
- *   the official logo is supplied.
+ * Content rules (management brief, 05/12/2026):
+ * - Never invent activities, partnerships, statistics or addresses.
+ * - `url`: official domain only once confirmed; otherwise null.
+ * - `relationship`: keep "ecosystem" until the legal relationship with
+ *   TOUMAI HOLDING CAPITAL (subsidiary, equity participation, brand or
+ *   project) is formally confirmed.
  */
 
-export type LocalizedText = Record<Locale, string>;
+export type L10n = Record<Locale, string>;
+export type L10nList = Record<Locale, string[]>;
 
 export interface Venture {
   id: string;
-  /** URL segment: /ventures/<slug> */
   slug: string;
   name: string;
+  /** Transparent logo under /public, or null → neutral monogram. */
   logo: string | null;
   url: string | null;
-  /**
-   * Set to `false` when the official domain is confirmed but not online
-   * yet: the domain is shown without a clickable link.
-   */
+  /** false: domain confirmed but not online yet (shown without link). */
   linkActive?: boolean;
   listed: boolean;
   order: number;
-  sector: LocalizedText;
-  summary: LocalizedText;
+  cluster: ClusterId;
+  relationship: Relationship;
+  sector: L10n;
+  summary: L10n;
+  mission: L10n;
+  focus: L10nList;
 }
 
 export const ventures: Venture[] = [
@@ -45,15 +46,24 @@ export const ventures: Venture[] = [
     url: "https://pay.toumai.td",
     listed: true,
     order: 1,
-    sector: {
-      fr: "Services financiers numériques",
-      en: "Digital Financial Services",
-      ar: "الخدمات المالية الرقمية",
-    },
+    cluster: "finance",
+    relationship: "ecosystem",
+    sector: { fr: "Services financiers numériques", en: "Digital Financial Services", ar: "الخدمات المالية الرقمية" },
     summary: {
       fr: "Paiements numériques et services financiers pour les particuliers et les entreprises au Tchad.",
       en: "Digital payments and financial services for individuals and businesses in Chad.",
       ar: "مدفوعات رقمية وخدمات مالية للأفراد والشركات في تشاد.",
+    },
+    mission: {
+      fr: "Rendre les paiements numériques simples, sûrs et accessibles aux particuliers comme aux entreprises.",
+      en: "Make digital payments simple, secure and accessible for individuals and businesses alike.",
+      ar: "جعل المدفوعات الرقمية بسيطة وآمنة ومتاحة للأفراد والشركات على حد سواء.",
+    },
+    // Source: pay.toumai.td (service announced as "coming soon", checked 05/12/2026)
+    focus: {
+      fr: ["Portefeuille numérique en francs CFA", "Transferts instantanés", "Cartes numériques et physiques", "Outils de paiement pour particuliers et entreprises"],
+      en: ["Digital wallet in CFA francs (XAF)", "Instant transfers", "Digital and physical cards", "Payment tools for individuals and businesses"],
+      ar: ["محفظة رقمية بالفرنك الأفريقي", "تحويلات فورية", "بطاقات رقمية ومادية", "أدوات دفع للأفراد والشركات"],
     },
   },
   {
@@ -64,15 +74,24 @@ export const ventures: Venture[] = [
     url: "https://post.toumai.td",
     listed: true,
     order: 2,
-    sector: {
-      fr: "Adressage numérique et infrastructure postale",
-      en: "Digital Addressing & Postal Infrastructure",
-      ar: "العنونة الرقمية والبنية التحتية البريدية",
-    },
+    cluster: "infrastructure",
+    relationship: "ecosystem",
+    sector: { fr: "Adressage numérique et infrastructure postale", en: "Digital Addressing & Postal Infrastructure", ar: "العنونة الرقمية والبنية التحتية البريدية" },
     summary: {
-      fr: "Système d’adressage numérique du Tchad : une adresse unique pour chaque bâtiment, commerce et institution.",
-      en: "Chad’s digital addressing system: a unique address for every building, business and institution.",
-      ar: "نظام العنونة الرقمية في تشاد: عنوان فريد لكل مبنى ومحل ومؤسسة.",
+      fr: "Le système d’adressage numérique du Tchad : une adresse numérique unique pour chaque maison, commerce, institution et bâtiment.",
+      en: "Chad’s digital addressing system: a unique digital address for every home, business, institution and building.",
+      ar: "نظام العنونة الرقمية في تشاد: عنوان رقمي فريد لكل منزل ومحل ومؤسسة ومبنى.",
+    },
+    mission: {
+      fr: "Permettre de rechercher, enregistrer et gérer les adresses partout au Tchad.",
+      en: "Make it possible to search, register and manage addresses everywhere in Chad.",
+      ar: "إتاحة البحث عن العناوين وتسجيلها وإدارتها في كل أنحاء تشاد.",
+    },
+    // Source: post.toumai.td (checked 05/12/2026)
+    focus: {
+      fr: ["Recherche d’adresses et carte", "Enregistrement des bâtiments", "Adresse numérique et demande d’attestation", "Programme contributeur de cartographie"],
+      en: ["Address search and map", "Building registration", "Digital address and certificate requests", "Mapping contributor programme"],
+      ar: ["البحث عن العناوين والخريطة", "تسجيل المباني", "العنوان الرقمي وطلب الشهادة", "برنامج المساهمين في رسم الخرائط"],
     },
   },
   {
@@ -81,19 +100,27 @@ export const ventures: Venture[] = [
     name: "ToumaiHost",
     logo: "/logos/THost.webp",
     url: "https://host.toumai.td",
-    // Confirmed domain, but no DNS record yet (checked 05/12/2026).
+    // Confirmed domain, no DNS record yet (checked 05/12/2026).
     linkActive: false,
     listed: true,
     order: 3,
-    sector: {
-      fr: "Cloud et hébergement",
-      en: "Cloud & Hosting Services",
-      ar: "الحوسبة السحابية والاستضافة",
-    },
+    cluster: "infrastructure",
+    relationship: "ecosystem",
+    sector: { fr: "Cloud et hébergement", en: "Cloud & Hosting Services", ar: "الحوسبة السحابية والاستضافة" },
     summary: {
       fr: "Hébergement web, services cloud et infrastructure numérique.",
       en: "Web hosting, cloud services and digital infrastructure.",
       ar: "استضافة المواقع والخدمات السحابية والبنية التحتية الرقمية.",
+    },
+    mission: {
+      fr: "Offrir une infrastructure d’hébergement et de cloud fiable aux organisations.",
+      en: "Provide organisations with reliable hosting and cloud infrastructure.",
+      ar: "توفير بنية استضافة وحوسبة سحابية موثوقة للمؤسسات.",
+    },
+    focus: {
+      fr: ["Hébergement web", "Services cloud", "Infrastructure numérique"],
+      en: ["Web hosting", "Cloud services", "Digital infrastructure"],
+      ar: ["استضافة المواقع", "الخدمات السحابية", "البنية التحتية الرقمية"],
     },
   },
   {
@@ -104,34 +131,77 @@ export const ventures: Venture[] = [
     url: "https://go.toumai.td",
     listed: true,
     order: 4,
-    sector: {
-      fr: "Mobilité et services numériques",
-      en: "Digital Mobility & Services",
-      ar: "التنقل والخدمات الرقمية",
-    },
+    cluster: "mobility",
+    relationship: "ecosystem",
+    sector: { fr: "Mobilité et services numériques", en: "Digital Mobility & Services", ar: "التنقل والخدمات الرقمية" },
     summary: {
       fr: "Services numériques de mobilité et du quotidien.",
       en: "Digital mobility and everyday services.",
       ar: "خدمات رقمية للتنقل والحياة اليومية.",
     },
+    mission: {
+      fr: "Faciliter les déplacements et les services du quotidien grâce au numérique.",
+      en: "Make getting around and everyday services easier through digital technology.",
+      ar: "تيسير التنقل وخدمات الحياة اليومية بفضل التقنيات الرقمية.",
+    },
+    focus: {
+      fr: ["Mobilité numérique", "Services du quotidien"],
+      en: ["Digital mobility", "Everyday services"],
+      ar: ["التنقل الرقمي", "خدمات الحياة اليومية"],
+    },
   },
   {
-    id: "toumai-academy",
-    slug: "toumai-academy",
-    name: "Toumai Academy",
-    logo: "/logos/TAcademy.webp",
+    id: "toumai-express",
+    slug: "toumai-express",
+    name: "Toumai Express",
+    logo: "/logos/TExpress.webp",
     url: null,
     listed: true,
     order: 5,
-    sector: {
-      fr: "Éducation et développement professionnel",
-      en: "Education & Professional Development",
-      ar: "التعليم والتطوير المهني",
-    },
+    cluster: "mobility",
+    relationship: "ecosystem",
+    sector: { fr: "Logistique express et livraison", en: "Express Logistics & Delivery", ar: "الخدمات اللوجستية السريعة والتوصيل" },
     summary: {
-      fr: "Formation, intégration et développement des compétences au sein du groupe et au-delà.",
-      en: "Training, onboarding and skills development across the group and beyond.",
-      ar: "التدريب والاندماج وتنمية المهارات داخل المجموعة وخارجها.",
+      fr: "Logistique express et livraison.",
+      en: "Express logistics and delivery.",
+      ar: "الخدمات اللوجستية السريعة والتوصيل.",
+    },
+    mission: {
+      fr: "Acheminer rapidement et de manière fiable les envois des particuliers et des entreprises.",
+      en: "Deliver parcels for individuals and businesses quickly and reliably.",
+      ar: "إيصال شحنات الأفراد والشركات بسرعة وموثوقية.",
+    },
+    focus: {
+      fr: ["Logistique express", "Livraison"],
+      en: ["Express logistics", "Delivery"],
+      ar: ["الخدمات اللوجستية السريعة", "التوصيل"],
+    },
+  },
+  {
+    id: "tmotors",
+    slug: "tmotors",
+    name: "TMotors",
+    logo: "/logos/TMotors.webp",
+    url: null,
+    listed: true,
+    order: 6,
+    cluster: "mobility",
+    relationship: "ecosystem",
+    sector: { fr: "Automobile et transport", en: "Automotive & Transportation", ar: "السيارات والنقل" },
+    summary: {
+      fr: "Automobile et transport.",
+      en: "Automotive and transportation.",
+      ar: "السيارات والنقل.",
+    },
+    mission: {
+      fr: "Contribuer à des solutions de transport adaptées aux besoins des personnes et des entreprises.",
+      en: "Contribute transport solutions suited to the needs of people and businesses.",
+      ar: "الإسهام في حلول نقل تلائم احتياجات الأفراد والشركات.",
+    },
+    focus: {
+      fr: ["Automobile", "Transport"],
+      en: ["Automotive", "Transportation"],
+      ar: ["السيارات", "النقل"],
     },
   },
   {
@@ -141,16 +211,24 @@ export const ventures: Venture[] = [
     logo: null,
     url: null,
     listed: true,
-    order: 6,
-    sector: {
-      fr: "Technologies et solutions numériques",
-      en: "Technology & Digital Solutions",
-      ar: "التكنولوجيا والحلول الرقمية",
-    },
+    order: 7,
+    cluster: "technology",
+    relationship: "ecosystem",
+    sector: { fr: "Technologies et solutions numériques", en: "Technology & Digital Solutions", ar: "التكنولوجيا والحلول الرقمية" },
     summary: {
       fr: "Solutions technologiques et numériques pour les entreprises et les institutions.",
       en: "Technology and digital solutions for businesses and institutions.",
       ar: "حلول تقنية ورقمية للشركات والمؤسسات.",
+    },
+    mission: {
+      fr: "Accompagner les entreprises et les institutions dans leurs projets technologiques.",
+      en: "Support businesses and institutions in their technology projects.",
+      ar: "مرافقة الشركات والمؤسسات في مشاريعها التقنية.",
+    },
+    focus: {
+      fr: ["Solutions numériques", "Projets technologiques"],
+      en: ["Digital solutions", "Technology projects"],
+      ar: ["الحلول الرقمية", "المشاريع التقنية"],
     },
   },
   {
@@ -160,35 +238,24 @@ export const ventures: Venture[] = [
     logo: "/logos/TTronix.webp",
     url: null,
     listed: true,
-    order: 7,
-    sector: {
-      fr: "Électronique et distribution technologique",
-      en: "Electronics & Technology Distribution",
-      ar: "الإلكترونيات وتوزيع التكنولوجيا",
-    },
+    order: 8,
+    cluster: "technology",
+    relationship: "ecosystem",
+    sector: { fr: "Électronique et distribution technologique", en: "Electronics & Technology Distribution", ar: "الإلكترونيات وتوزيع التكنولوجيا" },
     summary: {
       fr: "Distribution d’équipements électroniques et technologiques.",
       en: "Distribution of electronics and technology equipment.",
       ar: "توزيع الأجهزة الإلكترونية والمعدات التقنية.",
     },
-  },
-  {
-    id: "tstore",
-    slug: "tstore",
-    name: "TStore",
-    logo: "/logos/TStore.webp",
-    url: null,
-    listed: true,
-    order: 8,
-    sector: {
-      fr: "Commerce numérique",
-      en: "Digital Commerce",
-      ar: "التجارة الرقمية",
+    mission: {
+      fr: "Rendre accessibles les équipements électroniques et technologiques.",
+      en: "Make electronics and technology equipment accessible.",
+      ar: "إتاحة الأجهزة الإلكترونية والمعدات التقنية.",
     },
-    summary: {
-      fr: "Commerce en ligne et place de marché numérique.",
-      en: "E-commerce and digital marketplace.",
-      ar: "التجارة الإلكترونية والسوق الرقمي.",
+    focus: {
+      fr: ["Électronique", "Distribution d’équipements technologiques"],
+      en: ["Electronics", "Technology equipment distribution"],
+      ar: ["الإلكترونيات", "توزيع المعدات التقنية"],
     },
   },
   {
@@ -199,41 +266,81 @@ export const ventures: Venture[] = [
     url: null,
     listed: true,
     order: 9,
-    sector: {
-      fr: "Intelligence artificielle",
-      en: "Artificial Intelligence",
-      ar: "الذكاء الاصطناعي",
-    },
+    cluster: "technology",
+    relationship: "ecosystem",
+    sector: { fr: "Intelligence artificielle", en: "Artificial Intelligence", ar: "الذكاء الاصطناعي" },
     summary: {
       fr: "Intelligence artificielle et automatisation.",
       en: "Artificial intelligence and automation.",
       ar: "الذكاء الاصطناعي والأتمتة.",
     },
+    mission: {
+      fr: "Mettre l’intelligence artificielle et l’automatisation au service d’usages concrets.",
+      en: "Put artificial intelligence and automation to work for practical uses.",
+      ar: "توظيف الذكاء الاصطناعي والأتمتة في استخدامات عملية.",
+    },
+    focus: {
+      fr: ["Intelligence artificielle", "Automatisation"],
+      en: ["Artificial intelligence", "Automation"],
+      ar: ["الذكاء الاصطناعي", "الأتمتة"],
+    },
+  },
+  {
+    id: "tstore",
+    slug: "tstore",
+    name: "TStore",
+    logo: "/logos/TStore.webp",
+    url: null,
+    listed: true,
+    order: 10,
+    cluster: "commerce",
+    relationship: "ecosystem",
+    sector: { fr: "Commerce numérique", en: "Digital Commerce", ar: "التجارة الرقمية" },
+    summary: {
+      fr: "Commerce en ligne et place de marché numérique.",
+      en: "E-commerce and digital marketplace.",
+      ar: "التجارة الإلكترونية والسوق الرقمي.",
+    },
+    mission: {
+      fr: "Rapprocher vendeurs et acheteurs grâce au commerce en ligne.",
+      en: "Bring sellers and buyers together through online commerce.",
+      ar: "التقريب بين البائعين والمشترين عبر التجارة الإلكترونية.",
+    },
+    focus: {
+      fr: ["Commerce en ligne", "Place de marché numérique"],
+      en: ["E-commerce", "Digital marketplace"],
+      ar: ["التجارة الإلكترونية", "السوق الرقمي"],
+    },
+  },
+  {
+    id: "toumai-academy",
+    slug: "toumai-academy",
+    name: "Toumai Academy",
+    logo: "/logos/TAcademy.webp",
+    url: null,
+    listed: true,
+    order: 11,
+    cluster: "education",
+    relationship: "ecosystem",
+    sector: { fr: "Éducation et développement professionnel", en: "Education & Professional Development", ar: "التعليم والتطوير المهني" },
+    summary: {
+      fr: "Formation, intégration et développement des compétences au sein de l’écosystème et au-delà.",
+      en: "Training, onboarding and skills development across the ecosystem and beyond.",
+      ar: "التدريب والإدماج وتنمية المهارات داخل المنظومة وخارجها.",
+    },
+    mission: {
+      fr: "Former les personnes qui bâtissent l’écosystème TOUMAI.",
+      en: "Develop the people who build the TOUMAI ecosystem.",
+      ar: "إعداد الأشخاص الذين يبنون منظومة توماي.",
+    },
+    focus: {
+      fr: ["Programme d’intégration des nouvelles recrues", "Formation professionnelle", "Développement des talents"],
+      en: ["Onboarding programme for new recruits", "Professional training", "Talent development"],
+      ar: ["برنامج إدماج الموظفين الجدد", "التدريب المهني", "تنمية المواهب"],
+    },
   },
 
-  // Kept in the registry, not shown in this release (decision of 05/12/2026).
-  {
-    id: "texpress",
-    slug: "texpress",
-    name: "TExpress",
-    logo: "/logos/TExpress.webp",
-    url: null,
-    listed: false,
-    order: 100,
-    sector: { fr: "Logistique express", en: "Express Logistics", ar: "الخدمات اللوجستية السريعة" },
-    summary: { fr: "Logistique express et livraison.", en: "Express logistics and delivery.", ar: "الخدمات اللوجستية السريعة والتوصيل." },
-  },
-  {
-    id: "tmotors",
-    slug: "tmotors",
-    name: "TMotors",
-    logo: "/logos/TMotors.webp",
-    url: null,
-    listed: false,
-    order: 101,
-    sector: { fr: "Automobile et transport", en: "Automotive & Transportation", ar: "السيارات والنقل" },
-    summary: { fr: "Automobile et transport.", en: "Automotive and transportation.", ar: "السيارات والنقل." },
-  },
+  // Kept in the registry, not shown (status not confirmed for this release).
   {
     id: "tventures",
     slug: "tventures",
@@ -241,26 +348,30 @@ export const ventures: Venture[] = [
     logo: "/logos/TVentures.webp",
     url: null,
     listed: false,
-    order: 102,
+    order: 100,
+    cluster: "finance",
+    relationship: "ecosystem",
     sector: { fr: "Investissement", en: "Investment", ar: "الاستثمار" },
-    summary: {
-      fr: "Investissement, capital-risque, partenariats stratégiques et développement.",
-      en: "Investment, venture capital, strategic partnerships and business development.",
-      ar: "الاستثمار ورأس المال الجريء والشراكات الاستراتيجية وتطوير الأعمال.",
-    },
+    summary: { fr: "Investissement et partenariats stratégiques.", en: "Investment and strategic partnerships.", ar: "الاستثمار والشراكات الاستراتيجية." },
+    mission: { fr: "", en: "", ar: "" },
+    focus: { fr: [], en: [], ar: [] },
   },
 ];
 
-/** Ventures shown on the site, in display order. */
-export const listedVentures = ventures
-  .filter((v) => v.listed)
-  .sort((a, b) => a.order - b.order);
+export const CLUSTERS: ClusterId[] = ["finance", "infrastructure", "mobility", "technology", "commerce", "education"];
 
-/** The venture's clickable website URL, or null. */
-export function activeUrl(v: Venture) {
-  return v.url && v.linkActive !== false ? v.url : null;
+/** Ventures shown on the site, in display order. */
+export const listedVentures = ventures.filter((v) => v.listed).sort((a, b) => a.order - b.order);
+
+export function venturesIn(cluster: ClusterId) {
+  return listedVentures.filter((v) => v.cluster === cluster);
 }
 
 export function getVenture(slug: string) {
   return listedVentures.find((v) => v.slug === slug);
+}
+
+/** The venture's clickable website URL, or null. */
+export function activeUrl(v: Venture) {
+  return v.url && v.linkActive !== false ? v.url : null;
 }
