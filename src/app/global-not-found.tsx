@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 /** Trilingual 404 page (served by Cloudflare Pages as 404.html). */
 export default function GlobalNotFound() {
   return (
-    <html lang="fr" className="dark">
+    <html lang="fr">
       <body className="min-h-screen flex items-center justify-center px-6">
         <main className="text-center max-w-lg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -20,13 +20,13 @@ export default function GlobalNotFound() {
           <h1 className="text-3xl sm:text-4xl font-light text-ivory mb-6" style={{ fontFamily: "Georgia, serif" }}>
             Page introuvable
           </h1>
-          <p className="text-silver mb-2">Cette page n’existe pas ou a été déplacée.</p>
-          <p className="text-silver mb-2" lang="en">This page does not exist or has moved.</p>
-          <p className="text-silver mb-10" lang="ar" dir="rtl">هذه الصفحة غير موجودة أو تم نقلها.</p>
+          <p className="text-sand mb-2">Cette page n’existe pas ou a été déplacée.</p>
+          <p className="text-sand mb-2" lang="en">This page does not exist or has moved.</p>
+          <p className="text-sand mb-10" lang="ar" dir="rtl">هذه الصفحة غير موجودة أو تم نقلها.</p>
           <nav className="flex flex-wrap justify-center gap-3 text-sm">
-            <a href="/" className="btn-outline-gold px-5 py-2.5 rounded-full">Accueil</a>
-            <a href="/en/" className="btn-outline-gold px-5 py-2.5 rounded-full" lang="en">Home</a>
-            <a href="/ar/" className="btn-outline-gold px-5 py-2.5 rounded-full" lang="ar">الرئيسية</a>
+            <a href="/fr/" className="btn btn-ghost" lang="fr">Accueil</a>
+            <a href="/en/" className="btn btn-ghost" lang="en">Home</a>
+            <a href="/ar/" className="btn btn-ghost" lang="ar">الرئيسية</a>
           </nav>
         </main>
       </body>

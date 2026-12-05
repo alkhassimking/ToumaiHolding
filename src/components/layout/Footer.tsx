@@ -1,113 +1,104 @@
-"use client";
-
-import Logo from "@/components/ui/Logo";
+import { Mail, MapPin, Phone } from "lucide-react";
+import Brand from "@/components/ui/Brand";
 import SocialLinks from "@/components/ui/SocialLinks";
-import { useTranslation } from "@/contexts/LanguageProvider";
-import { localePath } from "@/i18n";
 import { CONTACT, LEGAL, BRAND } from "@/config/site";
 import { listedVentures } from "@/data/ventures";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { type Locale, type PageKey, getDictionary, pageHref, localePath, fill } from "@/i18n";
 
-export default function Footer() {
-  const { t, locale } = useTranslation();
+const GROUP: PageKey[] = ["about", "group", "industries", "ecosystem", "innovation", "investment", "partnerships", "academy", "news", "careers"];
+const LEGAL_PAGES: PageKey[] = ["legal", "privacy", "terms", "cookies"];
+
+export default function Footer({ locale }: { locale: Locale }) {
+  const d = getDictionary(locale);
   const year = new Date().getFullYear();
-  const home = localePath(locale, "/");
-
-  const quickLinks = [
-    { label: t.nav.about, href: `${home}#about` },
-    { label: t.footer.ventures, href: localePath(locale, "/ventures/") },
-    { label: t.nav.mission, href: `${home}#mission` },
-    { label: t.nav.academy, href: `${home}#academy` },
-    { label: t.nav.partnership, href: `${home}#partnership` },
-  ];
-
-  const legalLinks = [
-    { label: t.footer.legalNotice, href: localePath(locale, "/legal/") },
-    { label: t.footer.privacy, href: localePath(locale, "/privacy/") },
-    { label: t.footer.terms, href: localePath(locale, "/terms/") },
-    { label: t.footer.cookies, href: localePath(locale, "/cookies/") },
-  ];
-
-  const heading = "text-gold text-sm font-medium tracking-widest uppercase mb-5";
-  const link = "text-silver text-sm hover:text-gold transition-colors";
+  const heading = "text-gold text-xs font-semibold tracking-[0.18em] uppercase mb-5 rtl:tracking-normal rtl:text-sm";
+  const link = "text-sand hover:text-gold-light transition-colors text-[0.95rem]";
 
   return (
-    <footer className="bg-black-light border-t border-gold/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-10">
-          <div className="lg:col-span-1">
-            <Logo size="sm" />
-            <p className="mt-6 text-silver text-sm leading-relaxed">{t.footer.tagline}</p>
-            <SocialLinks className="mt-6" />
+    <footer className="relative border-t border-gold/10 bg-night-2">
+      <div className="sahel-band" aria-hidden="true" />
+      <div className="container-x py-16 sm:py-20">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_repeat(3,minmax(0,2fr))_minmax(0,3fr)]">
+          <div>
+            <a href={pageHref(locale, "home")} aria-label={d.nav.home}>
+              <Brand size={40} />
+            </a>
+            <p className="mt-6 text-sand max-w-xs leading-relaxed">{d.footer.tagline}</p>
+            <div className="mt-6">
+              <SocialLinks label={d.footer.social} newTab={d.ui.externalLink} />
+            </div>
           </div>
 
-          <nav aria-label={t.footer.quickLinks}>
-            <h2 className={heading}>{t.footer.quickLinks}</h2>
-            <ul className="space-y-3">
-              {quickLinks.map((l) => (
-                <li key={l.href}><a href={l.href} className={link}>{l.label}</a></li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label={t.footer.ventures}>
-            <h2 className={heading}>{t.footer.ventures}</h2>
-            <ul className="space-y-3">
-              {listedVentures.map((v) => (
-                <li key={v.id}>
-                  <a href={localePath(locale, `/ventures/${v.slug}/`)} className={link}>{v.name}</a>
+          <nav aria-label={d.footer.groupCol}>
+            <h2 className={heading}>{d.footer.groupCol}</h2>
+            <ul className="space-y-2.5">
+              {GROUP.map((k) => (
+                <li key={k}>
+                  <a href={pageHref(locale, k)} className={link}>{d.nav.pages[k]}</a>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <nav aria-label={t.footer.legal}>
-            <h2 className={heading}>{t.footer.legal}</h2>
-            <ul className="space-y-3">
-              {legalLinks.map((l) => (
-                <li key={l.href}><a href={l.href} className={link}>{l.label}</a></li>
+          <nav aria-label={d.footer.companiesCol}>
+            <h2 className={heading}>{d.footer.companiesCol}</h2>
+            <ul className="space-y-2.5">
+              {listedVentures.map((v) => (
+                <li key={v.id}>
+                  <a href={localePath(locale, `/group/${v.slug}/`)} className={link} dir="ltr">{v.name}</a>
+                </li>
               ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={d.footer.legalCol}>
+            <h2 className={heading}>{d.footer.legalCol}</h2>
+            <ul className="space-y-2.5">
+              {LEGAL_PAGES.map((k) => (
+                <li key={k}>
+                  <a href={pageHref(locale, k)} className={link}>{d.nav.pages[k]}</a>
+                </li>
+              ))}
+              <li>
+                <a href={pageHref(locale, "contact")} className={link}>{d.nav.pages.contact}</a>
+              </li>
             </ul>
           </nav>
 
           <div>
-            <h2 className={heading}>{t.footer.contact}</h2>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3 text-silver text-sm">
-                <MapPin className="w-4 h-4 text-gold mt-0.5 shrink-0" aria-hidden="true" />
+            <h2 className={heading}>{d.footer.contactCol}</h2>
+            <address className="not-italic space-y-4 text-[0.95rem]">
+              <p className="flex gap-3 text-sand">
+                <MapPin className="w-4 h-4 text-gold mt-1 shrink-0" aria-hidden="true" />
                 <span>
-                  {t.footer.location}
-                  <br />
-                  {t.footer.country}
+                  <span className="block text-ivory font-semibold">{LEGAL.name}</span>
+                  <span lang="fr">{LEGAL.address.full}</span>
                 </span>
-              </li>
-              <li>
-                <a href={`mailto:${CONTACT.email}`} className={`flex items-center gap-3 break-all ${link}`}>
+              </p>
+              <p>
+                <a href={`mailto:${CONTACT.email}`} className={`flex gap-3 items-center ${link}`}>
                   <Mail className="w-4 h-4 text-gold shrink-0" aria-hidden="true" />
-                  {CONTACT.email}
+                  <span className="ltr">{CONTACT.email}</span>
                 </a>
-              </li>
-              {CONTACT.phones.map((p) => (
-                <li key={p.href}>
-                  <a href={p.href} className={`flex items-center gap-3 ${link}`} dir="ltr">
+              </p>
+              {CONTACT.phones.map((ph) => (
+                <p key={ph.href}>
+                  <a href={ph.href} className={`flex gap-3 items-center ${link}`}>
                     <Phone className="w-4 h-4 text-gold shrink-0" aria-hidden="true" />
-                    {p.display}
+                    <span className="ltr">{ph.display}</span>
                   </a>
-                </li>
+                </p>
               ))}
-            </ul>
+            </address>
           </div>
         </div>
 
-        <div className="line-gold w-full mt-10 sm:mt-12 mb-6 sm:mb-8" />
-
-        <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-silver text-xs sm:text-sm text-center md:text-start">
+        <div className="hairline mt-14 mb-7" />
+        <div className="flex flex-col md:flex-row gap-3 justify-between text-sm text-muted">
           <p>
-            &copy; {year} {BRAND.name} — {LEGAL.name}. {t.footer.rights}
+            © {year} {BRAND.name} — {LEGAL.name}. {d.footer.rights}
           </p>
-          <p className="text-xs tracking-wide" dir="ltr">
-            RCCM {LEGAL.rccm} · NIF {LEGAL.nif}
-          </p>
+          <p className="ltr">{fill(d.footer.registration, { rccm: LEGAL.rccm, nif: LEGAL.nif })}</p>
         </div>
       </div>
     </footer>
