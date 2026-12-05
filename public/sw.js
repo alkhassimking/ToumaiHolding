@@ -1,13 +1,11 @@
-const CACHE_NAME = "toumai-td-v1";
+const CACHE_NAME = "toumai-td-v2";
 const OFFLINE_URL = "/offline.html";
 
 const PRECACHE = [
-  "/",
   "/offline.html",
   "/manifest.json",
-  "/favicon.ico",
-  "/favicon-32x32.png",
-  "/logos/toumai-logo.webp",
+  "/favicon.svg",
+  "/brand/toumai-symbol.webp",
   "/android-chrome-192x192.png",
 ];
 

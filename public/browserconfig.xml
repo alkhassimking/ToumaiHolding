@@ -5,7 +5,7 @@
       <square70x70logo src="/favicon-64x64.png"/>
       <square150x150logo src="/android-chrome-192x192.png"/>
       <square310x310logo src="/android-chrome-512x512.png"/>
-      <TileColor>#050505</TileColor>
+      <TileColor>#0a0907</TileColor>
     </tile>
   </msapplication>
 </browserconfig>
