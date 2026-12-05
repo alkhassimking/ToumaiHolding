@@ -3,7 +3,9 @@
 import { motion } from "framer-motion";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { useTranslation } from "@/contexts/LanguageProvider";
-import { partnershipEmail } from "@/data/assets";
+import { CONTACT } from "@/config/site";
+
+const partnershipEmail = CONTACT.email;
 import { ArrowRight, Mail, Copy, Check } from "lucide-react";
 import { useState } from "react";
 

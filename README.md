@@ -1,43 +1,55 @@
-# Toumai Holding | توماي القابضة
+# TOUMAI — corporate website (toumai.td)
 
-Official corporate website for Toumai Holding — a diversified Chadian investment and technology group powering the Toumai digital ecosystem.
+Official website of **TOUMAI**, the brand of the Toumai Holding group
+(legal entity: **TOUMAI HOLDING CAPITAL SA**). Central gateway to the
+group's companies and ventures.
 
-## Tech Stack
+> The previous site (Toumai Holding, toumaiholding.com) is preserved in the
+> Git history and the archival tag `v1-toumaiholding`.
 
-- **Next.js 15** — React framework with App Router
-- **TypeScript** — Type-safe development
-- **Tailwind CSS 4** — Utility-first styling
-- **Framer Motion** — Smooth animations
-- **Three.js / React Three Fiber** — 3D ecosystem background
-- **Lucide React** — Icon library
+## Stack
 
-## Getting Started
+- Next.js 16 (App Router) — **static export** (`out/`) for Cloudflare Pages
+- React 19, TypeScript (strict), Tailwind CSS 4, Framer Motion
+- Self-hosted fonts (Cormorant Garamond, Manrope, Noto Sans Arabic — OFL)
+
+## Languages and URLs
+
+| Language | URL |
+|---|---|
+| Français (default) | `/` |
+| العربية (RTL) | `/ar/` |
+| English | `/en/` |
+
+Each page exists in all three languages, rendered as static HTML with
+`lang`/`dir`, canonical URL and hreflang alternates. Visitors are never
+redirected automatically; the language selector links to the same page in
+another language.
+
+Pages: home, `/ventures/`, `/ventures/<slug>/`, `/legal/` (legal notice),
+`/privacy/`, `/terms/`, `/cookies/`.
+
+## Where to change things
+
+| What | File |
+|---|---|
+| Domain, brand, legal identity, contact, social links | `src/config/site.ts` |
+| Companies & ventures (add / remove / hide / update) | `src/data/ventures.ts` — see [docs/VENTURES.md](docs/VENTURES.md) |
+| Texts (FR / AR / EN) | `src/i18n/locales/*.ts` |
+| HTTP security headers | `public/_headers` |
+
+## Commands
 
 ```bash
-npm install
-npm run dev
+npm ci
+npm run dev              # local development
+npm run check            # lint + type-check + static build
+npm run build            # static export to out/
+npm start                # serve out/ locally
+npm run optimize:images  # regenerate WebP logos from the PNG originals
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+## Deployment
 
-## Build for Production
-
-```bash
-npm run build
-npm start
-```
-
-## Features
-
-- Premium black & gold design with glassmorphism
-- Full multilingual support (English, French, Arabic + RTL)
-- Interactive ecosystem visualization with subsidiary companies
-- Animated counters, cards, and scroll effects
-- Fully responsive (mobile, tablet, laptop, desktop, ultra-wide)
-- SEO optimized with metadata, sitemap, robots.txt, and Schema.org
-- Accessibility compliant with skip navigation and ARIA labels
-- Dark mode by default
-
-## License
-
-© Toumai Holding. All rights reserved.
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Nothing is deployed to
+production, DNS or the old website without explicit approval.

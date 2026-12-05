@@ -6,10 +6,13 @@ import { ChevronDown, ArrowRight } from "lucide-react";
 import HeroParticles from "@/components/ui/HeroParticles";
 import TypingText from "@/components/ui/TypingText";
 import { useTranslation } from "@/contexts/LanguageProvider";
+import { ASSETS } from "@/config/site";
 
 export default function Hero() {
   const { t, locale } = useTranslation();
   const isArabic = locale === "ar";
+  // The TOUMAI wordmark stays in Latin capitals in every language.
+  const brandArabic = false;
 
   return (
     <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden vignette">
@@ -50,7 +53,7 @@ export default function Hero() {
 
       <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 text-center pt-24 sm:pt-20 pb-16">
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="mb-8 sm:mb-10 flex justify-center"
@@ -58,7 +61,7 @@ export default function Hero() {
           <div className="relative">
             <div className="absolute inset-0 rounded-full bg-gold/20 blur-2xl scale-150" />
             <Image
-              src="/logos/Toumai Holding.png"
+              src={ASSETS.logo}
               alt={t.hero.brandName}
               width={96}
               height={96}
@@ -69,7 +72,7 @@ export default function Hero() {
         </motion.div>
 
         <motion.span
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.25, duration: 1 }}
           className={`inline-block text-gold text-[11px] md:text-xs font-semibold mb-6 sm:mb-7 ${
@@ -80,17 +83,17 @@ export default function Hero() {
         </motion.span>
 
         <motion.h1
-          initial={{ opacity: 0, y: 24 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.9 }}
           className={`text-gradient-gold font-light mb-6 sm:mb-7 leading-none whitespace-nowrap max-w-full mx-auto overflow-visible ${
-            isArabic
+            brandArabic
               ? "tracking-normal"
               : "tracking-[0.04em] xs:tracking-[0.06em] sm:tracking-[0.08em] md:tracking-[0.1em] uppercase"
           }`}
           style={{
-            fontFamily: isArabic ? "var(--font-arabic)" : "var(--font-display)",
-            fontSize: isArabic
+            fontFamily: brandArabic ? "var(--font-arabic)" : "var(--font-display)",
+            fontSize: brandArabic
               ? "clamp(1.45rem, 0.55rem + 6.2vw, 5.25rem)"
               : "clamp(1.15rem, 0.35rem + 5.4vw, 5.25rem)",
           }}
@@ -110,7 +113,7 @@ export default function Hero() {
 
         <motion.p
           key={t.hero.description}
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3, duration: 0.8 }}
           className="text-silver/75 text-sm md:text-base max-w-2xl mx-auto leading-relaxed mb-10 sm:mb-12 px-1"
@@ -119,7 +122,7 @@ export default function Hero() {
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.6 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
@@ -141,7 +144,7 @@ export default function Hero() {
       </div>
 
       <motion.div
-        initial={{ opacity: 0 }}
+        initial={false}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 1 }}
         className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-10"

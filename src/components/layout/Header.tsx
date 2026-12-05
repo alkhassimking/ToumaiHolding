@@ -5,20 +5,22 @@ import { motion, AnimatePresence } from "framer-motion";
 import Logo from "@/components/ui/Logo";
 import LanguageSelector from "@/components/ui/LanguageSelector";
 import { useTranslation } from "@/contexts/LanguageProvider";
+import { localePath } from "@/i18n";
 
 export default function Header() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const home = localePath(locale, "/");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
-    { label: t.nav.about, href: "#about" },
-    { label: t.nav.ecosystem, href: "#ecosystem" },
-    { label: t.nav.mission, href: "#mission" },
-    { label: t.nav.activities, href: "#activities" },
-    { label: t.nav.academy, href: "#academy" },
-    { label: t.why.label, href: "#why" },
-    { label: t.nav.partnership, href: "#partnership" },
+    { label: t.nav.about, href: `${home}#about` },
+    { label: t.nav.ventures, href: localePath(locale, "/ventures/") },
+    { label: t.nav.mission, href: `${home}#mission` },
+    { label: t.nav.activities, href: `${home}#activities` },
+    { label: t.nav.academy, href: `${home}#academy` },
+    { label: t.why.label, href: `${home}#why` },
+    { label: t.nav.partnership, href: `${home}#partnership` },
   ];
 
   useEffect(() => {
@@ -43,7 +45,7 @@ export default function Header() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 sm:gap-4">
-        <a href="#" aria-label={t.nav.home} className="shrink-0 min-w-0">
+        <a href={home} aria-label={t.nav.home} className="shrink-0 min-w-0">
           <Logo size="sm" />
         </a>
 
@@ -66,7 +68,7 @@ export default function Header() {
         <div className="hidden xl:flex items-center gap-3">
           <LanguageSelector />
           <a
-            href="#partnership"
+            href={`${home}#partnership`}
             className="btn-outline-gold inline-flex items-center px-5 py-2 text-[13px] font-medium rounded-full whitespace-nowrap"
           >
             {t.nav.partnerWithUs}
@@ -124,7 +126,7 @@ export default function Header() {
                 </a>
               ))}
               <a
-                href="#partnership"
+                href={`${home}#partnership`}
                 className="mt-5 btn-outline-gold inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-full"
                 onClick={() => setMobileOpen(false)}
               >

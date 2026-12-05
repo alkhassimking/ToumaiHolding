@@ -7,6 +7,7 @@ interface SectionHeaderProps {
   title: string;
   subtitle?: string;
   align?: "left" | "center";
+  as?: "h1" | "h2";
 }
 
 export default function SectionHeader({
@@ -14,6 +15,7 @@ export default function SectionHeader({
   title,
   subtitle,
   align = "center",
+  as: Heading = "h2",
 }: SectionHeaderProps) {
   const alignClass = align === "center" ? "text-center mx-auto" : "text-start";
 
@@ -30,12 +32,12 @@ export default function SectionHeader({
           {label}
         </span>
       )}
-      <h2
+      <Heading
         className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-light tracking-tight text-ivory mb-4 sm:mb-5 leading-[1.15]"
         style={{ fontFamily: "var(--font-display)" }}
       >
         {title}
-      </h2>
+      </Heading>
       {subtitle && (
         <p className="text-silver text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
           {subtitle}

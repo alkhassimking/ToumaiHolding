@@ -1,55 +1,47 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView, motion } from "framer-motion";
+import { useInView, useReducedMotion } from "framer-motion";
 
 interface AnimatedCounterProps {
-  value: number;
+  value?: number;
   suffix?: string;
   text?: string;
   duration?: number;
 }
 
-export default function AnimatedCounter({
-  value,
-  suffix = "",
-  text,
-  duration = 2,
-}: AnimatedCounterProps) {
+/**
+ * Renders the real final value in the server HTML (what search engines and
+ * no-JS visitors see). The count-up only plays in the browser, once visible.
+ */
+export default function AnimatedCounter({ value = 0, suffix = "", text, duration = 1.6 }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
-  const [count, setCount] = useState(0);
+  const reduce = useReducedMotion();
+  const [count, setCount] = useState(value);
+  const played = useRef(false);
 
   useEffect(() => {
-    if (!isInView) return;
-
-    let start = 0;
-    const end = value;
-    const startTime = performance.now();
-    const durationMs = duration * 1000;
-
-    const animate = (currentTime: number) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / durationMs, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      start = Math.floor(eased * end);
-      setCount(start);
-
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      }
+    if (!isInView || reduce || text || played.current) return;
+    played.current = true;
+    const start = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const p = Math.min((now - start) / (duration * 1000), 1);
+      setCount(Math.max(1, Math.round((1 - Math.pow(1 - p, 3)) * value)));
+      if (p < 1) frame = requestAnimationFrame(tick);
     };
-
-    requestAnimationFrame(animate);
-  }, [isInView, value, duration]);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [isInView, reduce, text, value, duration]);
 
   return (
-    <motion.span
+    <span
       ref={ref}
       className="text-5xl md:text-6xl lg:text-7xl font-light text-gradient-gold"
       style={{ fontFamily: "var(--font-display)" }}
     >
       {text ? text : `${count}${suffix}`}
-    </motion.span>
+    </span>
   );
 }

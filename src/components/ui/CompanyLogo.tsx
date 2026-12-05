@@ -1,31 +1,29 @@
-"use client";
-
 import Image from "next/image";
-import { companyLogos } from "@/data/assets";
 
 interface CompanyLogoProps {
-  id: string;
+  src: string | null;
   name: string;
   size?: number;
   className?: string;
 }
 
-export default function CompanyLogo({
-  id,
-  name,
-  size = 72,
-  className = "",
-}: CompanyLogoProps) {
-  const src = companyLogos[id];
-
+/** Venture logo, or a neutral monogram until the official logo is supplied. */
+export default function CompanyLogo({ src, name, size = 72, className = "" }: CompanyLogoProps) {
   if (!src) {
+    const initials = name
+      .replace(/^Toumai\s*/i, "T")
+      .split(/\s+|(?=[A-Z])/)
+      .map((p) => p[0])
+      .join("")
+      .slice(0, 2);
     return (
       <div
-        className={`flex items-center justify-center rounded-xl bg-gradient-to-br from-gold/20 to-gold/5 text-gold font-semibold border border-gold/20 ${className}`}
-        style={{ width: size, height: size, fontSize: size * 0.28 }}
-        aria-hidden="true"
+        className={`flex items-center justify-center rounded-2xl bg-gradient-to-br from-gold/20 to-gold/5 text-gold font-semibold border border-gold/25 ${className}`}
+        style={{ width: size, height: size, fontSize: size * 0.32, fontFamily: "var(--font-display)" }}
+        role="img"
+        aria-label={`${name}`}
       >
-        {name.slice(0, 2)}
+        {initials}
       </div>
     );
   }
@@ -37,7 +35,6 @@ export default function CompanyLogo({
       width={size}
       height={size}
       className={`object-contain ${className}`}
-      quality={100}
       sizes={`${size}px`}
     />
   );

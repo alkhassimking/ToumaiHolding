@@ -3,20 +3,16 @@
 import { motion } from "framer-motion";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import { useTranslation } from "@/contexts/LanguageProvider";
+import { listedVentures } from "@/data/ventures";
 
 export default function Statistics() {
   const { t } = useTranslation();
 
-  const stats = [
-    { label: t.statistics.companies, value: 10, suffix: "+" },
-    { label: t.statistics.sectors, value: 20, suffix: "+" },
-    { label: t.statistics.projects, value: 50, suffix: "+" },
-    {
-      label: t.statistics.futureVision,
-      value: 1,
-      suffix: "",
-      text: t.statistics.africa,
-    },
+  // Only verifiable figures: the venture count comes from the registry.
+  const stats: { label: string; value?: number; text?: string }[] = [
+    { label: t.statistics.ventures, value: listedVentures.length },
+    { label: t.statistics.headquarters, text: t.statistics.headquartersValue },
+    { label: t.statistics.futureVision, text: t.statistics.africa },
   ];
 
   return (
@@ -31,7 +27,7 @@ export default function Statistics() {
           className="glass-gold rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-16 glow-gold-strong relative overflow-hidden"
         >
           <div className="absolute top-0 left-1/4 w-64 h-64 bg-gold/5 rounded-full blur-[100px]" />
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 md:gap-12 relative">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 md:gap-12 relative">
             {stats.map((stat, index) => (
               <motion.div
                 key={stat.label}
@@ -41,11 +37,7 @@ export default function Statistics() {
                 transition={{ delay: index * 0.12, duration: 0.55 }}
                 className="text-center"
               >
-                <AnimatedCounter
-                  value={stat.value}
-                  suffix={stat.suffix}
-                  text={stat.text}
-                />
+                <AnimatedCounter value={stat.value} text={stat.text} />
                 <p className="mt-3 text-silver/80 text-xs md:text-sm tracking-[0.25em] uppercase font-medium">
                   {stat.label}
                 </p>

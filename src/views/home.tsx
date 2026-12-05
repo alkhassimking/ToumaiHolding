@@ -1,28 +1,22 @@
-import dynamic from "next/dynamic";
+import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
+import Ecosystem from "@/components/sections/Ecosystem";
 import About from "@/components/sections/About";
 import Vision from "@/components/sections/Vision";
 import Mission from "@/components/sections/Mission";
 import BusinessActivities from "@/components/sections/BusinessActivities";
+import Academy from "@/components/sections/Academy";
 import WhyToumai from "@/components/sections/WhyToumai";
 import Statistics from "@/components/sections/Statistics";
 import Partnership from "@/components/sections/Partnership";
+import type { Locale } from "@/i18n";
+import { pageMetadata } from "@/lib/seo";
 
-const Ecosystem = dynamic(() => import("@/components/sections/Ecosystem"), {
-  loading: () => (
-    <section className="py-24 min-h-[50vh]" aria-hidden="true" />
-  ),
-});
+export function homeMetadata(locale: Locale): Metadata {
+  return pageMetadata({ locale, path: "/" });
+}
 
-const Academy = dynamic(() => import("@/components/sections/Academy"), {
-  loading: () => (
-    <section className="py-24 min-h-[40vh]" aria-hidden="true" />
-  ),
-});
-
-export const revalidate = 3600;
-
-export default function Home() {
+export function HomePage() {
   return (
     <>
       <Hero />

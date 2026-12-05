@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useTranslation } from "@/contexts/LanguageProvider";
+import { ASSETS } from "@/config/site";
 
 interface LogoProps {
   size?: "sm" | "md" | "lg";
@@ -35,15 +36,16 @@ export default function Logo({
   showText = true,
   className = "",
 }: LogoProps) {
-  const { t, locale } = useTranslation();
+  const { t } = useTranslation();
   const { icon, iconClass, text, gap } = sizes[size];
-  const isArabic = locale === "ar";
+  // The TOUMAI wordmark is always set in Latin capitals, in every language.
+  const isArabic = false;
 
   return (
     <div className={`flex items-center ${gap} min-w-0 ${className}`}>
       <Image
-        src="/logos/Toumai Holding.png"
-        alt={t.hero.brandName}
+        src={ASSETS.logo}
+        alt=""
         width={icon}
         height={icon}
         className={`object-contain shrink-0 drop-shadow-[0_0_16px_rgba(212,175,55,0.25)] ${iconClass}`}

@@ -21,6 +21,7 @@ export interface Translations {
     mainNav: string;
     mobileNav: string;
     scrollDown: string;
+    ventures: string;
   };
   hero: {
     welcome: string;
@@ -34,6 +35,24 @@ export interface Translations {
     title: string;
     subtitle: string;
     clickToVisit: string;
+    viewAll: string;
+  };
+  ventures: {
+    metaTitle: string;
+    metaDescription: string;
+    label: string;
+    title: string;
+    subtitle: string;
+    sector: string;
+    website: string;
+    visit: string;
+    comingSoon: string;
+    domainPending: string;
+    details: string;
+    back: string;
+    partOf: string;
+    partOfBody: string;
+    contactCta: string;
   };
   about: {
     label: string;
@@ -44,8 +63,7 @@ export interface Translations {
     headquartersValue: string;
     ecosystem: string;
     ecosystemValue: string;
-    industries: string;
-    industriesValue: string;
+    legalEntity: string;
     investmentFocus: string;
     investmentFocusValue: string;
     mapLabel: string;
@@ -86,9 +104,9 @@ export interface Translations {
     items: { title: string; description: string }[];
   };
   statistics: {
-    companies: string;
-    sectors: string;
-    projects: string;
+    ventures: string;
+    headquarters: string;
+    headquartersValue: string;
     futureVision: string;
     africa: string;
   };
@@ -115,11 +133,31 @@ export interface Translations {
     terms: string;
     cookies: string;
     phone: string;
+    legalNotice: string;
+    ventures: string;
   };
   ui: {
     languageSelector: string;
   };
   legal: {
+    notice: {
+      title: string;
+      metaDescription: string;
+      intro: string;
+      publisher: string;
+      legalForm: string;
+      capital: string;
+      rccm: string;
+      nif: string;
+      headOffice: string;
+      representative: string;
+      contact: string;
+      hosting: string;
+      ip: string;
+      ipBody: string;
+      history: string;
+      historyBody: string;
+    };
     backHome: string;
     lastUpdated: string;
     privacy: {
@@ -138,9 +176,4 @@ export interface Translations {
       sections: { title: string; body: string }[];
     };
   };
-  subsidiaries: {
-    id: string;
-    name: string;
-    description: string;
-  }[];
 }

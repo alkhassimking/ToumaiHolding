@@ -1,23 +1,12 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/config/site";
+
+export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/api/", "/_next/static/media/"],
-      },
-      {
-        userAgent: "Googlebot",
-        allow: "/",
-      },
-      {
-        userAgent: "Googlebot-Image",
-        allow: "/",
-      },
-    ],
-    sitemap: "https://www.toumaiholding.com/sitemap.xml",
-    host: "https://www.toumaiholding.com",
+    rules: [{ userAgent: "*", allow: "/" }],
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

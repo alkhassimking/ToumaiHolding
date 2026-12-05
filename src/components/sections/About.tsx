@@ -4,6 +4,9 @@ import { motion } from "framer-motion";
 import SectionHeader from "@/components/ui/SectionHeader";
 import AfricaMap from "@/components/ui/AfricaMap";
 import { useTranslation } from "@/contexts/LanguageProvider";
+import { listedVentures } from "@/data/ventures";
+import { LEGAL } from "@/config/site";
+import { fill } from "@/i18n";
 import { Building2, Network, Layers, TrendingUp } from "lucide-react";
 
 const factIcons = [Building2, Network, Layers, TrendingUp];
@@ -13,8 +16,8 @@ export default function About() {
 
   const facts = [
     { label: t.about.headquarters, value: t.about.headquartersValue },
-    { label: t.about.ecosystem, value: t.about.ecosystemValue },
-    { label: t.about.industries, value: t.about.industriesValue },
+    { label: t.about.ecosystem, value: fill(t.about.ecosystemValue, { count: listedVentures.length }) },
+    { label: t.about.legalEntity, value: LEGAL.name },
     { label: t.about.investmentFocus, value: t.about.investmentFocusValue },
   ];
 

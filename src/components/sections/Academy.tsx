@@ -35,7 +35,7 @@ export default function Academy() {
             <div className="flex items-center gap-4 mb-8">
               <div className="w-14 h-14 rounded-full glass-gold flex items-center justify-center p-2 shrink-0">
                 <Image
-                  src="/logos/TAcademy.png"
+                  src="/logos/TAcademy.webp"
                   alt="TAcademy"
                   width={40}
                   height={40}

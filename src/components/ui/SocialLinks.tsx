@@ -1,6 +1,6 @@
 "use client";
 
-import { socialLinks } from "@/data/assets";
+import { SOCIAL_LINKS as socialLinks } from "@/config/site";
 import { Linkedin, Facebook, Instagram } from "lucide-react";
 import OfficialXIcon from "@/components/ui/OfficialXIcon";
 

@@ -2,10 +2,12 @@ import type { Translations } from "../types";
 
 const en: Translations = {
   meta: {
-    title: "توماي القابضة | Toumai Holding",
+    title: "TOUMAI | Technology & Investment Group — Chad",
     description:
-      "Toumai Holding is a diversified investment and technology group headquartered in Chad, building innovative companies in fintech, logistics, telecommunications, AI, digital infrastructure, and sustainable business development across Africa.",
+      "TOUMAI, the brand of Toumai Holding, is a diversified investment and technology group headquartered in N'Djamena, Chad, building companies in digital finance, digital addressing, cloud, mobility, education, commerce and artificial intelligence.",
     keywords: [
+      "TOUMAI",
+      "toumai.td",
       "Toumai Holding",
       "توماي القابضة",
       "Toumai",
@@ -27,41 +29,62 @@ const en: Translations = {
     partnership: "Partnership",
     partnerWithUs: "Partner With Us",
     skipToContent: "Skip to main content",
-    home: "Toumai Holding — Home",
+    home: "TOUMAI — Home",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     mainNav: "Main navigation",
     mobileNav: "Mobile navigation",
     scrollDown: "Scroll down",
+    ventures: "Ventures",
   },
   hero: {
     welcome: "Welcome to",
-    brandName: "Toumai Holding",
+    brandName: "TOUMAI",
     slogan: "Building the Future Through Innovation and Impact",
     description:
-      "Toumai Holding is a diversified investment and technology group headquartered in Chad. We build and nurture innovative companies across fintech, digital infrastructure, logistics, telecommunications, artificial intelligence, and sustainable business development — transforming lives and strengthening economies across Africa.",
+      "TOUMAI, the brand of Toumai Holding, is a diversified investment and technology group headquartered in Chad. We build and nurture innovative companies across fintech, digital infrastructure, logistics, telecommunications, artificial intelligence, and sustainable business development — transforming lives and strengthening economies across Africa.",
     cta: "Explore Our Ecosystem",
   },
   ecosystem: {
-    label: "Our Companies",
-    title: "The Toumai Ecosystem",
+    label: "Our Companies & Ventures",
+    title: "The TOUMAI Ecosystem",
     subtitle:
-      "Ten innovative companies united under one vision — connected, collaborative, and committed to transforming Africa.",
-    clickToVisit: "Click to visit website",
+      "Independent companies united under one brand — connected, collaborative and committed to Africa's digital future.",
+    clickToVisit: "Visit website",
+    viewAll: "View all companies & ventures",
+  },
+  ventures: {
+    metaTitle: "Our Companies & Ventures",
+    metaDescription:
+      "Discover the companies and ventures of the TOUMAI ecosystem: digital finance, digital addressing, cloud, mobility, education, technology, commerce and artificial intelligence.",
+    label: "TOUMAI Ecosystem",
+    title: "Our Companies & Ventures",
+    subtitle:
+      "Each company is independent and focused on its own field, and all share one brand, one ecosystem and one digital future.",
+    sector: "Sector",
+    website: "Official website",
+    visit: "Visit website",
+    comingSoon: "Official website coming soon",
+    domainPending: "Coming online",
+    details: "Learn more",
+    back: "All companies & ventures",
+    partOf: "Part of the TOUMAI ecosystem",
+    partOfBody:
+      "{name} is one of the companies and ventures of the TOUMAI ecosystem, the brand of Toumai Holding.",
+    contactCta: "Contact TOUMAI",
   },
   about: {
     label: "Who We Are",
-    title: "About Toumai Holding",
+    title: "About TOUMAI",
     paragraph1:
-      "Toumai Holding is a diversified Chadian holding and investment group focused on technology, digital infrastructure, logistics, fintech, telecommunications, AI, and sustainable business development.",
+      "TOUMAI is the brand of Toumai Holding, a diversified Chadian holding and investment group focused on technology, digital infrastructure, logistics, fintech, telecommunications, AI, and sustainable business development.",
     paragraph2:
       "From our headquarters in N'Djamena, we orchestrate a growing ecosystem of companies that deliver transformative solutions across multiple sectors. Our integrated approach enables us to create synergies, drive innovation, and build lasting value for our stakeholders and the communities we serve.",
     headquarters: "Headquarters",
     headquartersValue: "N'Djamena, Chad",
     ecosystem: "Ecosystem",
-    ecosystemValue: "10 Companies",
-    industries: "Industries",
-    industriesValue: "20+ Sectors",
+    ecosystemValue: "{count} companies & ventures",
+    legalEntity: "Legal entity",
     investmentFocus: "Investment Focus",
     investmentFocusValue: "Technology & Growth",
     mapLabel: "Headquartered in the heart of Africa",
@@ -204,7 +227,7 @@ const en: Translations = {
   },
   why: {
     label: "Our Values",
-    title: "Why Toumai Holding",
+    title: "Why TOUMAI",
     subtitle:
       "The principles that guide every decision, every investment, and every innovation.",
     items: [
@@ -261,9 +284,9 @@ const en: Translations = {
     ],
   },
   statistics: {
-    companies: "Companies",
-    sectors: "Business Sectors",
-    projects: "Projects",
+    ventures: "Companies & Ventures",
+    headquarters: "Headquarters",
+    headquartersValue: "N'Djamena",
     futureVision: "Future Vision",
     africa: "Africa",
   },
@@ -273,7 +296,7 @@ const en: Translations = {
     subtitle:
       "We welcome investors and strategic partners who share our vision of building Africa's future through innovation and sustainable growth.",
     description:
-      "Whether you are an institutional investor, a strategic partner, or a government entity seeking collaboration, Toumai Holding offers unique opportunities to participate in Africa's digital transformation journey.",
+      "Whether you are an institutional investor, a strategic partner, or a government entity seeking collaboration, TOUMAI offers unique opportunities to participate in Africa's digital transformation journey.",
     getInTouch: "Get in Touch",
     investmentInquiry: "Investment Inquiry",
     emailLabel: "Partnership inquiries",
@@ -285,24 +308,48 @@ const en: Translations = {
     quickLinks: "Quick Links",
     legal: "Legal",
     contact: "Contact",
-    location: "Toumai Holding",
+    location: "Quartier Diguel",
     country: "N'Djamena, Republic of Chad",
     rights: "All rights reserved.",
     privacy: "Privacy Policy",
     terms: "Terms of Service",
     cookies: "Cookie Policy",
     phone: "Phone",
+    legalNotice: "Legal Notice",
+    ventures: "Companies & Ventures",
   },
   ui: {
     languageSelector: "Language selector",
   },
   legal: {
+    notice: {
+      title: "Legal Notice",
+      metaDescription:
+        "Legal notice of the TOUMAI website: publisher, legal identity of TOUMAI HOLDING CAPITAL SA, hosting and intellectual property.",
+      intro:
+        "This website is the official website of the TOUMAI brand and of the Toumai Holding group.",
+      publisher: "Website publisher",
+      legalForm: "Legal form",
+      capital: "Share capital",
+      rccm: "Trade and Personal Property Credit Register (RCCM)",
+      nif: "Tax identification number (NIF)",
+      headOffice: "Registered office",
+      representative: "Legal representative",
+      contact: "Contact",
+      hosting: "Hosting",
+      ip: "Intellectual property",
+      ipBody:
+        "The TOUMAI name, the logos of TOUMAI and of its companies and ventures, and all content on this website are the property of TOUMAI HOLDING CAPITAL SA or of their respective owners. Any reproduction without prior written permission is prohibited.",
+      history: "History",
+      historyBody:
+        "TOUMAI is the brand of the Toumai Holding group, previously presented as “Toumai Holding” on the toumaiholding.com website.",
+    },
     backHome: "Back to Home",
-    lastUpdated: "Last updated: July 2026",
+    lastUpdated: "Last updated: December 2026",
     privacy: {
       title: "Privacy Policy",
       intro:
-        'Toumai Holding ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website.',
+        'TOUMAI HOLDING CAPITAL SA ("TOUMAI," "we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website.',
       sections: [
         {
           title: "Information We Collect",
@@ -314,66 +361,53 @@ const en: Translations = {
         },
         {
           title: "Contact Us",
-          body: "For privacy-related questions, contact us at contact@toumaiholding.com.",
+          body: "For privacy-related questions, contact us at contact@toumai.td.",
         },
       ],
     },
     terms: {
       title: "Terms of Service",
       intro:
-        "By accessing and using the Toumai Holding website, you agree to be bound by these Terms of Service. If you do not agree, please do not use our website.",
+        "By accessing and using the TOUMAI website, you agree to be bound by these Terms of Service. If you do not agree, please do not use our website.",
       sections: [
         {
           title: "Use of Website",
-          body: "This website is provided for informational purposes about Toumai Holding and its ecosystem of companies. You may not use this website for any unlawful purpose.",
+          body: "This website is provided for informational purposes about TOUMAI, the Toumai Holding group and its ecosystem of companies. You may not use this website for any unlawful purpose.",
         },
         {
           title: "Intellectual Property",
-          body: "All content on this website, including text, graphics, logos, and images, is the property of Toumai Holding and is protected by applicable intellectual property laws.",
+          body: "All content on this website, including text, graphics, logos, and images, is the property of TOUMAI HOLDING CAPITAL SA or of its companies and ventures, and is protected by applicable intellectual property laws.",
         },
         {
           title: "Contact",
-          body: "Questions about these terms? Contact contact@toumaiholding.com.",
+          body: "Questions about these terms? Contact contact@toumai.td.",
         },
       ],
     },
     cookies: {
       title: "Cookie Policy",
       intro:
-        "Toumai Holding uses cookies and similar technologies to enhance your browsing experience and analyze website traffic.",
+        "The TOUMAI website does not use advertising cookies or audience-measurement cookies.",
       sections: [
         {
           title: "What Are Cookies",
-          body: "Cookies are small text files stored on your device when you visit a website. They help us remember your preferences and understand how you use our site.",
+          body: "Cookies are small text files stored on your device when you visit a website.",
+        },
+        {
+          title: "Technical Storage",
+          body: "Your language choice is carried in the page address (/, /en, /ar). Our hosting provider may use strictly necessary technical mechanisms to protect the website against abuse.",
         },
         {
           title: "Managing Cookies",
-          body: "You can control cookies through your browser settings. Disabling cookies may affect certain website functionality.",
+          body: "You can control cookies through your browser settings at any time.",
         },
         {
           title: "Contact",
-          body: "For questions about our cookie practices, contact contact@toumaiholding.com.",
+          body: "For questions about this policy, contact contact@toumai.td.",
         },
       ],
     },
   },
-  subsidiaries: [
-    { id: "tpay", name: "TPay", description: "Digital payments and fintech solutions" },
-    { id: "thost", name: "THost", description: "Cloud hosting and web infrastructure" },
-    { id: "ttronix", name: "TTronix", description: "Electronics and technology distribution" },
-    { id: "tpost", name: "TPost", description: "Postal and address management services" },
-    { id: "texpress", name: "TExpress", description: "Express logistics and delivery" },
-    { id: "tamiai", name: "TamiAI", description: "Artificial intelligence and automation" },
-    { id: "tstore", name: "TStore", description: "E-commerce and digital marketplace" },
-    { id: "tacademy", name: "TAcademy", description: "Professional training and development" },
-    { id: "tmotors", name: "TMotors", description: "Automotive and transportation" },
-    {
-      id: "tventures",
-      name: "TVentures",
-      description:
-        "Investment, venture capital, strategic partnerships and business development",
-    },
-  ],
 };
 
 export default en;

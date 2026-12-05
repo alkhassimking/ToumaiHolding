@@ -19,9 +19,8 @@ export default function TypingText({
   const [displayed, setDisplayed] = useState("");
   const [started, setStarted] = useState(false);
 
+  // Parent components pass key={text}, so a new text remounts this component.
   useEffect(() => {
-    setDisplayed("");
-    setStarted(false);
     const startTimer = setTimeout(() => setStarted(true), delay * 1000);
     return () => clearTimeout(startTimer);
   }, [text, delay]);
@@ -45,7 +44,9 @@ export default function TypingText({
       animate={{ opacity: started ? 1 : 0 }}
       transition={{ duration: 0.3 }}
     >
-      {displayed}
+      {/* Full text for search engines and screen readers; the typed copy is decorative. */}
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">{displayed}</span>
       {started && displayed.length < text.length && (
         <motion.span
           animate={{ opacity: [1, 0] }}
