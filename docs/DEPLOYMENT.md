@@ -52,14 +52,17 @@ Each push to `toumai-td` then publishes a preview at
 ## 3. Launch checklist 🔒
 
 1. Approval of the preview by management.
-2. Merge `toumai-td` into `main` (the old version stays archived in Git
-   history and in tag `v1-toumaiholding`).
+2. Create the archive tag `v1-toumaiholding` on `main` (see § 6), then merge
+   `toumai-td` into `main`. The old version stays in Git history, the tag
+   and the branch `archive/v1-toumaiholding`.
 3. Cloudflare Pages → Custom domains → add `toumai.td` and `www.toumai.td`.
    Cloudflare replaces only those two records (currently pointing to the
    Coolify server that returns 503). `post`, `pay`, `go`, MX and TXT are
    untouched.
 4. Redirect `www.toumai.td` → `https://toumai.td` (Redirect Rule, 301).
-5. Verify: https://toumai.td, /ar/, /en/, /sitemap.xml, /robots.txt.
+5. Verify: https://toumai.td/ (language chooser → /fr/, /ar/ or /en/),
+   /fr/, /ar/, /en/, a company profile, /fr/legal/, /sitemap.xml,
+   /robots.txt, and the security headers (`curl -I https://toumai.td/fr/`).
 6. Google Search Console: the `toumai.td` property is already verified
    (TXT). Submit `https://toumai.td/sitemap.xml`.
 7. Only after 5–6 succeed: enable the 301 redirects below on the
@@ -73,17 +76,18 @@ preserve query string. Specific rules first, then the catch-all.
 
 | From | To |
 |---|---|
-| `toumaiholding.com/` and `www.toumaiholding.com/` | `https://toumai.td/` |
-| `/privacy` | `https://toumai.td/privacy/` |
-| `/terms` | `https://toumai.td/terms/` |
-| `/cookies` | `https://toumai.td/cookies/` |
+| `toumaiholding.com/` and `www.toumaiholding.com/` | `https://toumai.td/` (language chooser) |
+| `/privacy` | `https://toumai.td/fr/privacy/` |
+| `/terms` | `https://toumai.td/fr/terms/` |
+| `/cookies` | `https://toumai.td/fr/cookies/` |
 | `/sitemap.xml` | `https://toumai.td/sitemap.xml` |
 | everything else `/*` | `https://toumai.td/` |
 
-Anchors (`/#about`, `/#ecosystem`, …) are kept by the browser and exist on
-the new home page. The old site had no language URLs (language was chosen in
-the browser), so all old URLs go to the French default; visitors switch
-language with the selector.
+The old site had no language URLs (language was switched in the browser),
+so old pages go to the root, which sends each visitor to the language of
+their browser (French by default). Old anchors (`/#about`, `/#ecosystem`)
+have dedicated pages now (`/fr/about/`, `/fr/ecosystem/`); the browser
+keeps the fragment, which is harmless.
 
 **Email:** `contact@toumaiholding.com` / `Partnership@toumaiholding.com` use
 Cloudflare Email Routing on the old zone. Keep that routing active during
@@ -94,3 +98,36 @@ the transition even after the web redirects.
 Remove the custom domains from the Pages project and restore the previous
 apex/`www` records (export them before step 3). Disable the redirect rules
 on toumaiholding.com. The old site keeps running throughout.
+
+## 6. Archive of the previous site
+
+The session proxy used to build this release refused tag pushes (HTTP 403),
+so the archive is kept in two GitHub-compatible ways:
+
+- branch **`archive/v1-toumaiholding`** at commit `ed5611f` (the last commit
+  of the previous site, identical to `main` today);
+- `main` itself is untouched until launch.
+
+To create the tag from the GitHub UI: Releases → *Draft a new release* →
+*Choose a tag* → type `v1-toumaiholding` → target `main` (or the archive
+branch) → *Publish release*. Or locally:
+
+```bash
+git tag -a v1-toumaiholding ed5611f -m "Archive: toumaiholding.com site"
+git push origin v1-toumaiholding
+```
+
+## 7. Notes for the static host
+
+- `/` is a small static page (inline script + `<noscript>` meta refresh)
+  that chooses the language: no server-side redirect rule is required.
+- `404.html` at the root is the trilingual not-found page; Cloudflare Pages
+  serves it automatically.
+- `public/_headers` sets HSTS, CSP, `X-Content-Type-Options`,
+  `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors 'none'` and
+  caching (`/_next/static/*` immutable for a year; `/fonts/*`, `/logos/*`,
+  `/brand/*` for 30 days).
+  HSTS uses `includeSubDomains` (all current subdomains already answer
+  over HTTPS) but **not** `preload`: add it only once that is permanent.
+- `next.config.ts` reads `PREVIEW_ASSET_PREFIX` only for private review
+  copies hosted under a sub-path. Leave it unset on Cloudflare Pages.

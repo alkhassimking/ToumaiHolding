@@ -14,6 +14,12 @@
 /logos/*
   Cache-Control: public, max-age=2592000
 
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/brand/*
+  Cache-Control: public, max-age=2592000
+
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate
   Service-Worker-Allowed: /
