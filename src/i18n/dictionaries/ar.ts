@@ -31,7 +31,7 @@ const ar: Dictionary = {
     externalLink: "(يفتح في نافذة جديدة)",
   },
   nav: {
-    home: "توماي — الرئيسية",
+    home: "TOUMAI — الرئيسية",
     groupMenu: "المجموعة",
     groupMenuIntro: "شركة أم، ومنظومة من الشركات، وطموح أفريقي واحد.",
     activityMenu: "الأنشطة",

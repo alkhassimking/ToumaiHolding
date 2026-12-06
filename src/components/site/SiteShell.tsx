@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { preload } from "react-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import LanguageSuggestion from "@/components/ui/LanguageSuggestion";
@@ -27,13 +28,8 @@ const sans = localFont({
   variable: "--font-sans",
   display: "swap",
 });
-const arabic = localFont({
-  src: "../../fonts/noto-sans-arabic-arabic-wght-normal.woff2",
-  weight: "100 900",
-  variable: "--font-arabic",
-  display: "swap",
-  preload: false,
-});
+/** Arabic font: served from /public and preloaded on Arabic pages only (see globals.css). */
+const ARABIC_FONT = "/fonts/noto-sans-arabic-400.woff2";
 
 const v = ASSETS.version;
 
@@ -63,11 +59,12 @@ export const baseViewport: Viewport = {
   initialScale: 1,
 };
 
-export const fontClasses = `${display.variable} ${sans.variable} ${arabic.variable}`;
+export const fontClasses = `${display.variable} ${sans.variable}`;
 
 export default function SiteShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   const d = getDictionary(locale);
   const P = d.nav.pages;
+  if (locale === "ar") preload(ARABIC_FONT, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
 
   const suggestion = Object.fromEntries(
     locales.map((l) => {

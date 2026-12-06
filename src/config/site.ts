@@ -57,7 +57,7 @@ export const SOCIAL_LINKS = [
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/toumai-holding/" },
   { id: "x", label: "X", href: "https://x.com/toumaiholding" },
   { id: "facebook", label: "Facebook", href: "https://www.facebook.com/share/1CjbbdRL95/?mibextid=wwXIfr" },
-  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/toumaiholding" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/toumaiholding/" },
 ] as const;
 
 export const ASSETS = {

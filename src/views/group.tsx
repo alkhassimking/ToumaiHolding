@@ -20,7 +20,7 @@ export function GroupPage({ locale }: { locale: Locale }) {
         kicker={m.kicker}
         heading={m.heading}
         lead={m.lead}
-        aside={<p className="font-display text-gold-light text-2xl">{fill(d.group.count, { count: listedVentures.length })}</p>}
+        aside={<p className="text-gold-light text-xl font-semibold">{fill(d.group.count, { count: listedVentures.length })}</p>}
       />
       <nav aria-label={d.group.directoryTitle} className="sticky top-[4.5rem] z-30 bg-night/90 backdrop-blur-md border-b border-gold/10">
         <ul className="container-x flex gap-2 overflow-x-auto py-3 text-sm">

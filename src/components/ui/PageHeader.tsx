@@ -38,12 +38,12 @@ export default function PageHeader({
           </ol>
         </nav>
         <div className="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-10 items-end">
-          <div className="max-w-3xl enter">
+          <div className="max-w-3xl">
             <p className="kicker mb-5">{kicker}</p>
             <h1 className="display-lg text-ivory">{heading}</h1>
             {lead && <p className="lead mt-6 max-w-2xl">{lead}</p>}
           </div>
-          {aside && <div className="enter enter-2">{aside}</div>}
+          {aside && <div>{aside}</div>}
         </div>
       </div>
       <div className="sahel-band" aria-hidden="true" />

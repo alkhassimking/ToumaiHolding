@@ -25,7 +25,9 @@ export default function HeroParticles() {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (reducedMotion) return;
+    // Decorative only: skipped on small screens, data-saver and reduced motion.
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (reducedMotion || window.innerWidth < 768 || conn?.saveData) return;
 
     let animationId = 0;
     let particles: Particle[] = [];

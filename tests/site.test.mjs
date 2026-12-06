@@ -150,7 +150,7 @@ test("no unverified statistics or links to the previous domain", () => {
 
 test("official social links use the X logo and correct destinations", () => {
   const html = pages.find((p) => p.path === "/fr/").html;
-  for (const u of ["https://www.linkedin.com/company/toumai-holding/", "https://x.com/toumaiholding", "https://www.instagram.com/toumaiholding", "https://www.facebook.com/share/1CjbbdRL95/?mibextid=wwXIfr"]) {
+  for (const u of ["https://www.linkedin.com/company/toumai-holding/", "https://x.com/toumaiholding", "https://www.instagram.com/toumaiholding/", "https://www.facebook.com/share/1CjbbdRL95/?mibextid=wwXIfr"]) {
     assert.ok(decode(html).includes(`href="${u}"`), `missing ${u}`);
   }
   assert.match(html, /M18\.901 1\.153h3\.68/, "official X glyph");

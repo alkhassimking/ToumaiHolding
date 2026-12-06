@@ -45,12 +45,12 @@ export function HomePage({ locale }: { locale: Locale }) {
           width={720}
           height={720}
           priority
-          className="pointer-events-none select-none absolute -end-[14rem] sm:-end-24 top-1/2 -translate-y-1/2 w-[34rem] sm:w-[44rem] max-w-none opacity-[0.07]"
+          className="pointer-events-none select-none absolute -end-[14rem] sm:-end-24 top-1/2 -translate-y-1/2 w-[26rem] sm:w-[31rem] max-w-none opacity-[0.08]"
         />
         <div className="container-x relative flex-1 flex flex-col justify-center pt-32 pb-16">
           <p className="kicker mb-7 enter">{h.heroKicker}</p>
-          <h1 className="display-xl text-ivory max-w-[19ch] enter enter-2">{h.heroTitle}</h1>
-          <p className="lead mt-8 max-w-2xl enter enter-3">{h.heroLead}</p>
+          <h1 className="display-xl text-ivory max-w-[19ch]">{h.heroTitle}</h1>
+          <p className="lead mt-8 max-w-2xl">{h.heroLead}</p>
           <div className="mt-10 flex flex-wrap gap-3 enter enter-3">
             <a href={pageHref(locale, "group")} className="btn btn-primary">
               {h.heroPrimary} <ArrowRight className="w-4 h-4 rtl-flip" aria-hidden="true" />
