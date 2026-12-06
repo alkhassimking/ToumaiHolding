@@ -4,7 +4,27 @@ Status: **preview only**. Nothing in this document has been executed on
 production, DNS or the old website. Every step marked 🔒 needs explicit
 approval from TOUMAI management.
 
-## 1. Current infrastructure (inspected 05/12/2026, read-only)
+## 0. Production status (launched 06/12/2026)
+
+| Item | Value |
+|---|---|
+| Hosting | Cloudflare Pages project **`toumai`** (direct upload), https://toumai.pages.dev |
+| Deployed source | branch `toumai-td`, commit `b2d9dae` (`main` untouched) |
+| `toumai.td`, `www.toumai.td` | Pages custom domains (apex record changed from the Coolify A record `167.233.86.149` to CNAME `toumai.pages.dev`) |
+| `toumai.africa`, `www.toumai.africa` | Redirect rule "toumai.africa vers toumai.td": all requests → 301 `https://toumai.td` + path, query string kept |
+| Not changed | `post`, `pay`, `go` subdomains; MX/SPF/TXT of both zones (toumai.td: Google Workspace; toumai.africa: Cloudflare Email Routing) |
+
+**Publishing an update** (direct-upload project): `npm run check`, then zip the
+contents of `out/` (without `index.txt` / `__next*` files) and upload it in
+Workers & Pages → `toumai` → Create deployment. To deploy automatically on
+every push instead, create a Git-connected Pages project (requires authorising
+the Cloudflare GitHub app), then move the custom domains to it.
+
+**Rollback**: Workers & Pages → `toumai` → Deployments → previous deployment →
+Rollback. To take the site offline entirely, remove the custom domains and
+restore the apex A record `167.233.86.149`.
+
+## 1. Infrastructure before launch (inspected 05/12/2026, read-only)
 
 | Host | DNS | What answers |
 |---|---|---|
