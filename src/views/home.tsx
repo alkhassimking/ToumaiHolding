@@ -40,10 +40,10 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section className="pt-[4.5rem]" aria-labelledby="hero-title">
         <div className="container-x grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-12 lg:gap-16 items-center pt-14 sm:pt-20 pb-14">
           <div>
-            <p className="wordmark text-gold text-lg mb-6">TOUMAI</p>
-            <h1 id="hero-title" className="display-xl max-w-[22ch]">
-              {h.heroTitle}
+            <h1 id="hero-title" className="wordmark text-gold-light text-[clamp(3rem,2rem+4.5vw,5.75rem)] leading-none tracking-[0.16em]">
+              TOUMAI
             </h1>
+            <p className="display-lg mt-7 max-w-[26ch]">{h.heroTitle}</p>
             <div className="mt-7 space-y-3 max-w-2xl">
               {h.heroLead.map((p) => (
                 <p key={p.slice(0, 24)} className="lead">
