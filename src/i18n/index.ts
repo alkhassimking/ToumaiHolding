@@ -31,6 +31,7 @@ export function isLocale(value: string): value is Locale {
 export const PAGE_PATHS: Record<PageKey, string> = {
   home: "/",
   about: "/about/",
+  governance: "/governance/",
   group: "/group/",
   industries: "/industries/",
   ecosystem: "/ecosystem/",
@@ -53,8 +54,8 @@ export function localePath(locale: Locale, path = "/"): string {
   return `/${locale}${clean}`;
 }
 
-export function pageHref(locale: Locale, page: PageKey): string {
-  return localePath(locale, PAGE_PATHS[page]);
+export function pageHref(locale: Locale, page: PageKey, hash?: string): string {
+  return localePath(locale, PAGE_PATHS[page]) + (hash ? `#${hash}` : "");
 }
 
 export function localeUrl(locale: Locale, path = "/"): string {

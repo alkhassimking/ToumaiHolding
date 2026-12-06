@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/group/[s
   const { locale, slug } = await params;
   const v = getVenture(slug);
   if (!v || !isLocale(locale)) return {};
-  return buildMetadata(locale, `/group/${v.slug}/`, `${v.name} — ${v.sector[locale]}`, `${v.summary[locale]} ${v.mission[locale]}`);
+  return buildMetadata(locale, `/group/${v.slug}/`, `${v.name}, ${v.sector[locale]}`, `${v.summary[locale]} ${v.mission[locale]}`);
 }
 
 export default async function Page({ params }: PageProps<"/[locale]/group/[slug]">) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import TextLink from "./TextLink";
 
 export interface MapVenture {
   id: string;
@@ -55,15 +56,8 @@ export default function EcosystemMap({ hub, hubSub, hint, learnMore, clusters, v
     <div className={`grid ${compact ? "" : "lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]"} gap-8 items-center`}>
       <div className="relative mx-auto w-full max-w-[52rem] aspect-[1300/1080]" dir="ltr">
         <svg viewBox="-150 -40 1300 1080" className="absolute inset-0 w-full h-full" role="group" aria-label={hub}>
-          <defs>
-            <radialGradient id="eco-hub" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="rgba(212,175,55,.35)" />
-              <stop offset="100%" stopColor="rgba(212,175,55,0)" />
-            </radialGradient>
-          </defs>
-          <circle cx={C} cy={C} r={R1} fill="none" stroke="rgba(212,175,55,.1)" strokeDasharray="3 9" />
-          <circle cx={C} cy={C} r={R2} fill="none" stroke="rgba(212,175,55,.08)" strokeDasharray="3 12" />
-          <circle cx={C} cy={C} r={170} fill="url(#eco-hub)" />
+          <circle cx={C} cy={C} r={R1} fill="none" stroke="rgba(255,255,255,.07)" />
+          <circle cx={C} cy={C} r={R2} fill="none" stroke="rgba(255,255,255,.05)" />
 
           {layout.cl.map((c) => (
             <line key={`l-${c.id}`} x1={C} y1={C} x2={c.x} y2={c.y} className={`eco-line ${activeCluster === c.id ? "is-on" : ""}`} />
@@ -75,10 +69,9 @@ export default function EcosystemMap({ hub, hubSub, hint, learnMore, clusters, v
 
           {/* Hub */}
           <g>
-            <circle cx={C} cy={C} r={64} fill="#0f1d33" stroke="rgba(212,175,55,.6)" />
-            <circle cx={C} cy={C} r={64} fill="none" stroke="rgba(212,175,55,.5)" className="eco-pulse" />
-            <text x={C} y={C - 6} textAnchor="middle" fill="#f0d78c" fontSize="30" fontFamily="var(--font-display)" letterSpacing="5">TOUMAI</text>
-            <text x={C} y={C + 24} textAnchor="middle" fill="#d3d9e3" fontSize="14" fontFamily="var(--font-sans)">{hubSub}</text>
+            <circle cx={C} cy={C} r={70} fill="#0e1b30" stroke="#c9a54c" strokeWidth="1.5" />
+            <text x={C} y={C - 4} textAnchor="middle" fill="#e1c787" fontSize="30" fontWeight="600" fontFamily="var(--font-display)" letterSpacing="6">TOUMAI</text>
+            <text x={C} y={C + 26} textAnchor="middle" fill="#cdd4df" fontSize="15" fontFamily="var(--font-sans)">{hubSub}</text>
           </g>
 
           {/* Clusters */}
@@ -86,9 +79,9 @@ export default function EcosystemMap({ hub, hubSub, hint, learnMore, clusters, v
             const on = activeCluster === c.id;
             return (
               <g key={c.id}>
-                <circle cx={c.x} cy={c.y} r={on ? 12 : 9} fill={on ? "#f0d78c" : "#d4af37"} />
+                <circle cx={c.x} cy={c.y} r={on ? 12 : 9} fill={on ? "#e1c787" : "#c9a54c"} />
                 {on && (
-                  <text x={c.x} y={c.y + (c.y > C ? 36 : -22)} textAnchor="middle" fill="#f5f0e6" fontSize="18" fontFamily="var(--font-sans)" fontWeight="600" stroke="#0a1526" strokeWidth="6" paintOrder="stroke">
+                  <text x={c.x} y={c.y + (c.y > C ? 36 : -22)} textAnchor="middle" fill="#f6f3ec" fontSize="18" fontFamily="var(--font-sans)" fontWeight="600" stroke="#0a1526" strokeWidth="6" paintOrder="stroke">
                     {c.title}
                   </text>
                 )}
@@ -111,12 +104,12 @@ export default function EcosystemMap({ hub, hubSub, hint, learnMore, clusters, v
                 onMouseLeave={() => setActive(null)}
                 onFocus={() => setActive(v.id)}
                 onBlur={() => setActive(null)}
-                aria-label={`${v.name} — ${v.sector}`}
+                aria-label={`${v.name}, ${v.sector}`}
               >
                 <circle cx={v.x} cy={v.y} r={30} fill="transparent" />
-                <circle className="ring" cx={v.x} cy={v.y} r={on ? 19 : 15} fill="#0a1526" stroke={on ? "#f0d78c" : "rgba(212,175,55,.7)"} strokeWidth={on ? 3 : 2} />
-                <circle cx={v.x} cy={v.y} r={4.5} fill={on ? "#f0d78c" : "#d4af37"} />
-                <text x={v.x + dx} y={v.y + dy} textAnchor={anchor} fill={on ? "#ffffff" : "#f5f0e6"} fontSize="27" fontFamily="var(--font-sans)" fontWeight="600" stroke="#0a1526" strokeWidth="5" paintOrder="stroke">
+                <circle className="ring" cx={v.x} cy={v.y} r={on ? 19 : 15} fill="#0a1526" stroke={on ? "#e1c787" : "rgba(201,165,76,.75)"} strokeWidth={on ? 2.5 : 1.5} />
+                <circle cx={v.x} cy={v.y} r={4.5} fill={on ? "#e1c787" : "#c9a54c"} />
+                <text x={v.x + dx} y={v.y + dy} textAnchor={anchor} fill={on ? "#ffffff" : "#f6f3ec"} fontSize="27" fontFamily="var(--font-sans)" fontWeight="600" stroke="#0a1526" strokeWidth="5" paintOrder="stroke">
                   {v.name}
                 </text>
               </a>
@@ -126,20 +119,20 @@ export default function EcosystemMap({ hub, hubSub, hint, learnMore, clusters, v
       </div>
 
       {!compact && (
-        <div className="panel p-7 min-h-[15rem]" aria-live="polite">
+        <div className="card p-7 min-h-[15rem]" aria-live="polite">
           {activeV ? (
             <div>
               <p className="text-gold text-sm font-semibold">{layout.cl.find((c) => c.id === activeV.cluster)?.title}</p>
-              <p className="font-display text-3xl text-ivory mt-1" dir="ltr">{activeV.name}</p>
+              <p className="display-md mt-1" dir="ltr">{activeV.name}</p>
               <p className="text-ivory/90 mt-3">{activeV.sector}</p>
               <p className="text-sand mt-3 leading-relaxed">{activeV.summary}</p>
-              <a href={activeV.href} className="link-arrow mt-6 text-sm">
-                {learnMore} <span aria-hidden="true" className="rtl-flip inline-block">→</span>
-              </a>
+              <TextLink href={activeV.href} className="mt-6 text-sm">
+                {learnMore}
+              </TextLink>
             </div>
           ) : (
             <div>
-              <p className="font-display text-3xl text-ivory">{hub}</p>
+              <p className="display-md">{hub}</p>
               <p className="text-sand mt-4 leading-relaxed">{hint}</p>
             </div>
           )}

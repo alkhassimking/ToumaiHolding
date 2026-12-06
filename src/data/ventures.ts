@@ -1,7 +1,7 @@
-import type { Locale, ClusterId, Relationship } from "@/i18n/types";
+import type { Locale, ClusterId, Relationship, VentureStatus } from "@/i18n/types";
 
 /**
- * Group registry — companies, brands and ventures of the TOUMAI ecosystem.
+ * Group registry: companies, brands and ventures of the TOUMAI ecosystem.
  *
  * Everything on the site is generated from this list: home, Our Group
  * directory, profile pages, industries, ecosystem map, mega menu, footer,
@@ -27,6 +27,11 @@ export interface Venture {
   url: string | null;
   /** false: domain confirmed but not online yet (shown without link). */
   linkActive?: boolean;
+  /**
+   * Operational status, only when verified (live site or management
+   * confirmation). Omit when unknown: no status is shown.
+   */
+  status?: VentureStatus;
   listed: boolean;
   order: number;
   cluster: ClusterId;
@@ -44,6 +49,8 @@ export const ventures: Venture[] = [
     name: "ToumaiPay",
     logo: "/logos/TPay.webp",
     url: "https://pay.toumai.td",
+    // pay.toumai.td: pre-launch page with waitlist, "coming soon" (checked 06/12/2026).
+    status: "development",
     listed: true,
     order: 1,
     cluster: "finance",
@@ -72,6 +79,8 @@ export const ventures: Venture[] = [
     name: "ToumaiPost",
     logo: "/logos/TPost.webp",
     url: "https://post.toumai.td",
+    // post.toumai.td: live public addressing service (checked 06/12/2026).
+    status: "operating",
     listed: true,
     order: 2,
     cluster: "infrastructure",
@@ -129,6 +138,8 @@ export const ventures: Venture[] = [
     name: "ToumaiGo",
     logo: null,
     url: "https://go.toumai.td",
+    // go.toumai.td now serves a working web app (checked 06/12/2026); launch
+    // status not confirmed by management, so no status is shown.
     listed: true,
     order: 4,
     cluster: "mobility",

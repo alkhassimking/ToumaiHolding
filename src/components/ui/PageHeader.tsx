@@ -5,33 +5,42 @@ interface Crumb {
   href?: string;
 }
 
-/** Inner-page header: breadcrumb, kicker, title, lead, optional aside. */
+/** Inner-page header: breadcrumb, eyebrow, title, lead, optional aside. */
 export default function PageHeader({
   crumbs,
-  kicker,
+  crumbsLabel,
+  eyebrow,
   heading,
   lead,
   aside,
 }: {
   crumbs: Crumb[];
-  kicker: string;
+  crumbsLabel: string;
+  eyebrow: string;
   heading: string;
   lead?: string;
   aside?: ReactNode;
 }) {
   return (
-    <header className="relative overflow-hidden border-b border-gold/10 glow-top">
-      <div className="absolute inset-0 grain pointer-events-none" aria-hidden="true" />
-      <div className="container-x relative pt-32 sm:pt-40 pb-14 sm:pb-20">
-        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
-          <ol className="flex flex-wrap items-center gap-2">
+    <header className="section-alt border-b border-line">
+      <div className="container-x pt-32 sm:pt-36 pb-12 sm:pb-16">
+        <nav aria-label={crumbsLabel} className="mb-8 text-sm text-muted">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
             {crumbs.map((c, i) => (
               <li key={i} className="flex items-center gap-2">
-                {i > 0 && <span aria-hidden="true" className="text-gold/50">/</span>}
+                {i > 0 && (
+                  <span aria-hidden="true" className="text-muted/60">
+                    /
+                  </span>
+                )}
                 {c.href ? (
-                  <a href={c.href} className="hover:text-gold-light transition-colors">{c.name}</a>
+                  <a href={c.href} className="inline-block py-1.5 hover:text-gold-light transition-colors">
+                    {c.name}
+                  </a>
                 ) : (
-                  <span aria-current="page" className="text-sand">{c.name}</span>
+                  <span aria-current="page" className="text-sand">
+                    {c.name}
+                  </span>
                 )}
               </li>
             ))}
@@ -39,14 +48,13 @@ export default function PageHeader({
         </nav>
         <div className="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-10 items-end">
           <div className="max-w-3xl">
-            <p className="kicker mb-5">{kicker}</p>
-            <h1 className="display-lg text-ivory">{heading}</h1>
-            {lead && <p className="lead mt-6 max-w-2xl">{lead}</p>}
+            {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
+            <h1 className="display-xl">{heading}</h1>
+            {lead && <p className="lead mt-5 max-w-2xl">{lead}</p>}
           </div>
           {aside && <div>{aside}</div>}
         </div>
       </div>
-      <div className="sahel-band" aria-hidden="true" />
     </header>
   );
 }

@@ -24,9 +24,9 @@ export default function GlobalNotFound() {
           <p className="text-sand mb-2" lang="en">This page does not exist or has moved.</p>
           <p className="text-sand mb-10" lang="ar" dir="rtl">هذه الصفحة غير موجودة أو تم نقلها.</p>
           <nav className="flex flex-wrap justify-center gap-3 text-sm">
-            <a href="/fr/" className="btn btn-ghost" lang="fr">Accueil</a>
-            <a href="/en/" className="btn btn-ghost" lang="en">Home</a>
-            <a href="/ar/" className="btn btn-ghost" lang="ar">الرئيسية</a>
+            <a href="/fr/" className="btn btn-secondary" lang="fr">Accueil</a>
+            <a href="/en/" className="btn btn-secondary" lang="en">Home</a>
+            <a href="/ar/" className="btn btn-secondary" lang="ar">الرئيسية</a>
           </nav>
         </main>
       </body>

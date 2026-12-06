@@ -1,42 +1,45 @@
-import africaMap from "@/data/africa-map.json";
+import map from "@/data/africa-map.json";
 
-/** Accurate map of Africa highlighting Chad (server-rendered, CSS-animated). */
-export default function AfricaMap({ label, chadLabel }: { label: string; chadLabel: string }) {
-  const { viewBox, countries, chad, nodes } = africaMap;
+const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+
+/**
+ * Map of Africa (Natural Earth 1:50m, equal-area projection) with Chad
+ * highlighted and the registered office in N'Djamena marked. Borders are a
+ * cached static SVG; labels are HTML so they follow the page language.
+ */
+export default function AfricaMap({ caption, chadLabel, capitalLabel, eager = false }: { caption: string; chadLabel: string; capitalLabel: string; eager?: boolean }) {
   return (
-    <figure className="relative w-full">
-      <svg viewBox={viewBox} className="w-full h-auto max-w-xl mx-auto" role="img" aria-label={label} direction="ltr">
-        <defs>
-          <radialGradient id="af-glow" cx="50%" cy="42%" r="55%">
-            <stop offset="0%" stopColor="rgba(212,175,55,0.14)" />
-            <stop offset="100%" stopColor="rgba(212,175,55,0)" />
-          </radialGradient>
-        </defs>
-        <ellipse cx="400" cy="420" rx="340" ry="380" fill="url(#af-glow)" />
-        <g fill="rgba(212,175,55,0.04)" stroke="rgba(212,175,55,0.55)" strokeWidth="0.8" strokeLinejoin="round">
-          {countries
-            .filter((c) => !c.isChad)
-            .map((c) => (
-              <path key={c.name} d={c.d} />
-            ))}
-        </g>
-        <path d={chad.d} fill="rgba(212,175,55,0.35)" stroke="#f0d78c" strokeWidth="1.6" strokeLinejoin="round" />
-        <g fill="none" stroke="rgba(240,215,140,0.55)" strokeWidth="1.1" strokeLinecap="round">
-          {nodes.map((n) => (
-            <path key={n.name} d={`M${chad.cx} ${chad.cy} L${n.x} ${n.y}`} className="map-route" />
-          ))}
-        </g>
-        {nodes.map((n) => (
-          <circle key={`n-${n.name}`} cx={n.x} cy={n.y} r="3" fill="rgba(212,175,55,0.6)" />
-        ))}
-        <circle cx={chad.cx} cy={chad.cy} r="16" fill="none" stroke="rgba(212,175,55,0.6)" className="eco-pulse" />
-        <circle cx={chad.cx} cy={chad.cy} r="7" fill="#d4af37" />
-        <circle cx={chad.cx} cy={chad.cy} r="3" fill="#fff7dc" />
-        <text x={chad.cx} y={chad.cy + 38} textAnchor="middle" fill="#f0d78c" fontSize="16" fontFamily="var(--font-sans)" fontWeight="600" letterSpacing="3">
+    <figure className="w-full">
+      <div className="relative mx-auto w-full max-w-[34rem]" dir="ltr" style={{ aspectRatio: `${map.width} / ${map.height}` }}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, cached; next/image adds nothing for SVG */}
+        <img
+          src="/brand/africa-map.svg"
+          alt=""
+          width={map.width}
+          height={map.height}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+          className="absolute inset-0 w-full h-full"
+        />
+        <span
+          className="absolute -translate-x-1/2 -translate-y-1/2 text-night font-bold uppercase tracking-[0.06em] text-[clamp(0.55rem,0.45rem+0.35vw,0.74rem)] pointer-events-none"
+          style={{ left: pct(map.chad.x + 2, map.width), top: pct(map.chad.y - 4, map.height) }}
+        >
           {chadLabel}
-        </text>
-      </svg>
-      <figcaption className="mt-3 text-center text-sm text-muted">{label}</figcaption>
+        </span>
+        <span
+          className="absolute w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ivory ring-2 ring-night"
+          style={{ left: pct(map.capital.x, map.width), top: pct(map.capital.y, map.height) }}
+          aria-hidden="true"
+        />
+        <span
+          className="absolute -translate-x-full -translate-y-1/2 pe-3 text-ivory text-[clamp(0.62rem,0.55rem+0.3vw,0.78rem)] font-semibold whitespace-nowrap pointer-events-none"
+          style={{ left: pct(map.capital.x, map.width), top: pct(map.capital.y, map.height) }}
+        >
+          {capitalLabel}
+        </span>
+      </div>
+      <figcaption className="mt-4 text-center text-sm text-muted">{caption}</figcaption>
     </figure>
   );
 }

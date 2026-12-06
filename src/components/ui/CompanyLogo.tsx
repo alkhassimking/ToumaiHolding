@@ -11,7 +11,7 @@ export default function CompanyLogo({ src, name, size = 64, className = "" }: { 
       .slice(0, 2);
     return (
       <span
-        className={`inline-grid place-items-center rounded-2xl border border-gold/30 bg-gradient-to-br from-gold/20 to-transparent text-gold-light font-display ${className}`}
+        className={`inline-grid place-items-center shrink-0 rounded-[3px] border border-gold/40 text-gold-light font-display font-semibold ${className}`}
         style={{ width: size, height: size, fontSize: size * 0.36 }}
         aria-hidden="true"
         dir="ltr"
@@ -20,5 +20,5 @@ export default function CompanyLogo({ src, name, size = 64, className = "" }: { 
       </span>
     );
   }
-  return <Image src={src} alt="" width={size} height={size} className={`object-contain ${className}`} style={{ width: size, height: size }} />;
+  return <Image src={src} alt="" width={size} height={size} className={`object-contain shrink-0 ${className}`} style={{ width: size, height: size }} />;
 }

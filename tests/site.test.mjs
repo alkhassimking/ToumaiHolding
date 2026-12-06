@@ -1,8 +1,8 @@
 // Integration tests on the static export (run after `npm run build`).
-// Uses only Node's built-in test runner — no extra dependencies.
+// Uses only Node's built-in test runner: no extra dependencies.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
 
 const OUT = path.resolve("out");
@@ -16,10 +16,16 @@ const LEGAL = {
   addressPart: "Rue 2ème Voie de Contournement, Diguel, 2ème Carré du 8ème Arrondissement, 270108",
   activity: "Gestion et participations des investissements, prise, acquisition, détention, gestion et administration de participations dans des sociétés et entreprises, notamment.",
 };
+// Professional translations of the registered corporate purpose (management brief, 06/12/2026).
 const ACTIVITY = {
-  fr: "Gestion des investissements et des participations, notamment la prise, l’acquisition, la détention, la gestion et l’administration de participations dans des sociétés et entreprises.",
-  en: "Investment and Equity Participation Management, including the taking, acquisition, holding, management and administration of equity interests in companies and businesses.",
-  ar: "إدارة الاستثمارات والمساهمات والحصص في رؤوس الأموال، بما يشمل الدخول في الاستثمارات، والاستحواذ، والتملك، وإدارة المساهمات والحصص والإشراف عليها في الشركات والمؤسسات.",
+  fr: "Gestion et participations aux investissements, notamment la prise, l’acquisition, la détention, la gestion et l’administration de participations dans des sociétés et entreprises.",
+  en: "Investment management and equity participation activities, including the taking, acquisition, holding, management, and administration of interests and shareholdings in companies and enterprises.",
+  ar: "إدارة الاستثمارات والمساهمات الاستثمارية، بما يشمل الدخول في الشركات والمؤسسات، والاستحواذ على الحصص والأسهم، وامتلاكها والاحتفاظ بها وإدارتها والإشراف عليها.",
+};
+const STRATEGY = {
+  fr: "Le Groupe développe également une approche stratégique fondée sur l’investissement",
+  en: "The Group also pursues a strategic approach focused on investment",
+  ar: "كما تتبنى المجموعة نهجاً استراتيجياً يرتكز على الاستثمار",
 };
 
 const decode = (s) =>
@@ -124,13 +130,57 @@ test("legal notice shows the exact official identity in every language", () => {
   }
 });
 
-test("registered activity appears in its professional translation", () => {
+test("registered purpose and strategic approach appear, kept distinct", () => {
   for (const l of LOCALES) {
-    for (const page of ["", "about/", "investment/"]) {
+    for (const page of ["", "governance/", "investment/"]) {
       const html = decode(pages.find((p) => p.path === `/${l}/${page}`).html);
-      assert.ok(html.includes(ACTIVITY[l]), `/${l}/${page} missing activity statement`);
+      assert.ok(html.includes(ACTIVITY[l]), `/${l}/${page} missing registered purpose`);
+      assert.ok(html.includes(STRATEGY[l]), `/${l}/${page} missing strategic approach`);
+      assert.ok(html.indexOf(ACTIVITY[l]) < html.indexOf(STRATEGY[l]), `/${l}/${page} order`);
     }
   }
+});
+
+const visibleText = (html) =>
+  decode(html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " "));
+
+test("no em dashes or decorative separators in visible text or titles", () => {
+  for (const p of pages) {
+    const text = visibleText(p.html);
+    assert.ok(!/[—–]/.test(text), `dash on ${p.path}: ${text.match(/.{0,40}[—–].{0,40}/)?.[0]}`);
+    assert.ok(!/\s·\s/.test(text), `middle dot separator on ${p.path}`);
+    const title = p.html.match(/<title>([^<]*)<\/title>/)[1];
+    assert.ok(!/[—–·]/.test(title), `title separator on ${p.path}`);
+  }
+});
+
+test("section anchors used in links exist on the target page", () => {
+  const missing = new Set();
+  for (const p of pages) {
+    for (const m of p.html.matchAll(/href="(\/[^"#]*)#([^"]+)"/g)) {
+      const target = readFileSync(fileFor(m[1]), "utf8");
+      if (!target.includes(`id="${m[2]}"`)) missing.add(`${m[1]}#${m[2]} (on ${p.path})`);
+    }
+  }
+  assert.deepEqual([...missing], []);
+});
+
+test("one footer per page, companies listed once in it, none in the header", () => {
+  for (const p of pages) {
+    assert.equal((p.html.match(/<footer/g) || []).length, 1, `footers on ${p.path}`);
+    const header = p.html.slice(p.html.indexOf("<header"), p.html.indexOf("</header>"));
+    if (!p.path.includes("/group/toumaipay/")) assert.ok(!header.includes("/group/toumaipay/"), `company links in header on ${p.path}`);
+    const footer = p.html.slice(p.html.indexOf("<footer"), p.html.indexOf("</footer>"));
+    assert.equal((footer.match(/\/group\/toumaipay\//g) || []).length, 1, `footer company list on ${p.path}`);
+  }
+});
+
+test("no glow, gradient buttons or removed ornaments in the stylesheet", () => {
+  const css = readdirSync(path.join(OUT, "_next/static/chunks")).filter((f) => f.endsWith(".css")).map((f) => readFileSync(path.join(OUT, "_next/static/chunks", f), "utf8")).join("");
+  for (const banned of ["glow-top", "sahel-band", "gold-text", "eco-pulse", "map-route", "Cormorant"]) {
+    assert.ok(!css.includes(banned), `stylesheet still contains ${banned}`);
+  }
+  assert.ok(!/\.btn-primary\{[^}]*gradient/.test(css), "gradient on primary button");
 });
 
 test("footer carries the legal identity on every page", () => {

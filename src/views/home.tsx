@@ -1,16 +1,15 @@
-import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import Constellation from "@/components/ui/Constellation";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import ActivitySection from "@/components/ui/ActivitySection";
-import EcosystemMap from "@/components/ui/EcosystemMap";
 import AfricaMap from "@/components/ui/AfricaMap";
 import CompanyLogo from "@/components/ui/CompanyLogo";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { CtaBand } from "./shared";
-import { ASSETS } from "@/config/site";
+import StatusBadge from "@/components/ui/StatusBadge";
+import TextLink from "@/components/ui/TextLink";
+import { CONTACT, LEGAL } from "@/config/site";
 import { listedVentures, venturesIn, CLUSTERS } from "@/data/ventures";
 import { type Locale, getDictionary, pageHref, localePath } from "@/i18n";
 
+/** Props for the interactive ecosystem map (Ecosystem page). */
 export function mapProps(locale: Locale) {
   const d = getDictionary(locale);
   return {
@@ -33,137 +32,269 @@ export function mapProps(locale: Locale) {
 export function HomePage({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   const h = d.home;
+  const capital = locale === "ar" ? "نجامينا" : "N’Djamena";
+
   return (
     <>
       {/* Hero */}
-      <section className="relative min-h-[100svh] flex flex-col overflow-hidden glow-top">
-        <Constellation />
-        <div className="absolute inset-0 grain pointer-events-none" aria-hidden="true" />
-        <Image
-          src={ASSETS.logo}
-          alt=""
-          width={720}
-          height={720}
-          priority
-          className="pointer-events-none select-none absolute -end-[14rem] sm:-end-24 top-1/2 -translate-y-1/2 w-[26rem] sm:w-[31rem] max-w-none opacity-[0.08]"
-        />
-        <div className="container-x relative flex-1 flex flex-col justify-center pt-32 pb-16">
-          <p className="kicker mb-7 enter">{h.heroKicker}</p>
-          <h1 className="display-xl text-ivory max-w-[19ch]">{h.heroTitle}</h1>
-          <p className="lead mt-8 max-w-2xl">{h.heroLead}</p>
-          <div className="mt-10 flex flex-wrap gap-3 enter enter-3">
-            <a href={pageHref(locale, "group")} className="btn btn-primary">
-              {h.heroPrimary} <ArrowRight className="w-4 h-4 rtl-flip" aria-hidden="true" />
-            </a>
-            <a href={pageHref(locale, "contact")} className="btn btn-ghost">{h.heroSecondary}</a>
+      <section className="pt-[4.5rem]" aria-labelledby="hero-title">
+        <div className="container-x grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-12 lg:gap-16 items-center pt-14 sm:pt-20 pb-14">
+          <div>
+            <p className="wordmark text-gold text-lg mb-6">TOUMAI</p>
+            <h1 id="hero-title" className="display-xl max-w-[22ch]">
+              {h.heroTitle}
+            </h1>
+            <div className="mt-7 space-y-3 max-w-2xl">
+              {h.heroLead.map((p) => (
+                <p key={p.slice(0, 24)} className="lead">
+                  {p}
+                </p>
+              ))}
+            </div>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href={pageHref(locale, "group")} className="btn btn-primary">
+                {h.heroPrimary}
+              </a>
+              <a href={pageHref(locale, "contact")} className="btn btn-secondary">
+                {h.heroSecondary}
+              </a>
+            </div>
           </div>
-          <p className="mt-10 text-sm text-muted enter enter-3">{h.heroLegal}</p>
+          <div className="max-w-[26rem] lg:max-w-none mx-auto w-full">
+            <AfricaMap caption={h.mapCaption} chadLabel={h.chad} capitalLabel={capital} eager />
+          </div>
         </div>
-        <div className="relative border-t border-gold/10 bg-night/60 backdrop-blur-sm">
-          <ul className="container-x grid md:grid-cols-3">
-            {h.pillars.map((p, i) => (
-              <li key={p.title} className={`py-7 md:py-9 ${i > 0 ? "md:border-s border-t md:border-t-0 border-gold/10 md:ps-8" : ""} ${i < 2 ? "md:pe-8" : ""}`}>
-                <p className="font-display text-2xl text-gold-light">{p.title}</p>
-                <p className="mt-2 text-sand text-[0.95rem] leading-relaxed">{p.body}</p>
-              </li>
-            ))}
-          </ul>
+        <div className="border-t border-line">
+          <dl className="container-x grid grid-cols-1 sm:grid-cols-3">
+            <div className="py-6 sm:pe-8">
+              <dt className="text-sm text-muted">{h.facts.hqLabel}</dt>
+              <dd className="mt-1 text-lg text-ivory font-semibold">{h.facts.hqValue}</dd>
+            </div>
+            <div className="py-6 sm:px-8 border-t sm:border-t-0 sm:border-s border-line">
+              <dt className="sr-only">{h.facts.companies}</dt>
+              <dd className="text-lg text-ivory">
+                <span className="font-semibold">{listedVentures.length}</span> {h.facts.companies}
+              </dd>
+            </div>
+            <div className="py-6 sm:ps-8 border-t sm:border-t-0 sm:border-s border-line">
+              <dt className="sr-only">{h.facts.sectors}</dt>
+              <dd className="text-lg text-ivory">
+                <span className="font-semibold">{CLUSTERS.length}</span> {h.facts.sectors}
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <ActivitySection locale={locale} showStructure={false} />
-
-      {/* Group */}
-      <section className="section border-t border-gold/10" aria-labelledby="home-group">
-        <div className="container-x">
-          <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
-            <SectionHeading kicker={d.nav.pages.group} title={h.groupTitle} lead={h.groupLead} id="home-group" />
-            <a href={pageHref(locale, "group")} className="link-arrow reveal mb-16">
-              {d.ui.viewAll} <span aria-hidden="true" className="rtl-flip inline-block">→</span>
-            </a>
+      {/* About */}
+      <section className="section section-alt" aria-labelledby="home-about">
+        <div className="container-x grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-12 lg:gap-16">
+          <div>
+            <p className="eyebrow mb-4">{d.nav.items.about}</p>
+            <h2 id="home-about" className="display-lg">
+              {h.introTitle}
+            </h2>
+            <div className="mt-6 space-y-4">
+              {h.introBody.map((p) => (
+                <p key={p.slice(0, 24)} className="lead">
+                  {p}
+                </p>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+              <TextLink href={pageHref(locale, "about")}>{d.nav.items.about}</TextLink>
+              <TextLink href={pageHref(locale, "governance")}>{d.nav.items.governance}</TextLink>
+            </div>
           </div>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-px bg-gold/12 border border-gold/12 rounded-2xl overflow-hidden">
-            {listedVentures.map((v) => (
-              <li key={v.id} className="bg-night">
-                <a href={localePath(locale, `/group/${v.slug}/`)} className="group flex flex-col h-full p-6 sm:p-7 hover:bg-night-2 transition-colors">
-                  <CompanyLogo src={v.logo} name={v.name} size={52} />
-                  <span className="mt-5 font-display text-xl text-ivory group-hover:text-gold-light transition-colors" dir="ltr">{v.name}</span>
-                  <span className="mt-1 text-sm text-muted leading-snug">{v.sector[locale]}</span>
-                </a>
-              </li>
+          <aside className="card p-7 sm:p-8 self-start">
+            <h3 className="display-md">{h.nameTitle}</h3>
+            <p className="mt-3 text-sand leading-relaxed">{h.nameBody}</p>
+          </aside>
+        </div>
+      </section>
+
+      <ActivitySection locale={locale} />
+
+      {/* Companies by sector */}
+      <section className="section section-alt" aria-labelledby="home-group">
+        <div className="container-x">
+          <SectionHeading eyebrow={d.nav.items.companies} title={h.groupTitle} lead={h.groupLead} id="home-group" />
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {CLUSTERS.map((c) => (
+              <div key={c} className="card p-6">
+                <h3 className="text-gold-light font-semibold">{d.group.clusters[c].title}</h3>
+                <ul className="mt-4 space-y-1">
+                  {venturesIn(c).map((v) => (
+                    <li key={v.id}>
+                      <a href={localePath(locale, `/group/${v.slug}/`)} className="group flex items-center gap-3 py-2 -mx-2 px-2 rounded-[3px] hover:bg-ivory/5 transition-colors">
+                        <CompanyLogo src={v.logo} name={v.name} size={36} />
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-ivory font-semibold group-hover:text-gold-light transition-colors" dir="ltr">
+                            {v.name}
+                          </span>
+                          <span className="block text-sm text-muted leading-snug">{v.sector[locale]}</span>
+                          {v.status && (
+                            <span className="block mt-1.5">
+                              <StatusBadge status={v.status} label={d.group.status[v.status]} />
+                            </span>
+                          )}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-            <li className="bg-night">
-              <a href={pageHref(locale, "group")} className="flex h-full min-h-40 items-center justify-center p-6 text-gold-light hover:bg-night-2 transition-colors font-semibold text-center">
-                {d.ui.viewAll} <span aria-hidden="true" className="rtl-flip inline-block ms-2">→</span>
-              </a>
-            </li>
-          </ul>
+          </div>
+          <div className="mt-8">
+            <TextLink href={pageHref(locale, "group")}>{d.ui.viewAll}</TextLink>
+          </div>
         </div>
       </section>
 
       {/* Ecosystem */}
-      <section className="section border-t border-gold/10 overflow-hidden" aria-labelledby="home-eco">
+      <section className="section" aria-labelledby="home-eco">
         <div className="container-x">
-          <SectionHeading kicker={d.nav.pages.ecosystem} title={h.ecosystemTitle} lead={h.ecosystemLead} id="home-eco" />
-          <EcosystemMap {...mapProps(locale)} />
+          <SectionHeading eyebrow={d.nav.items.ecosystem} title={h.ecosystemTitle} lead={h.ecosystemLead} id="home-eco" />
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {d.ecosystem.layers.map((l, i) => (
+              <li key={l.title} className="card p-6">
+                <span className="block text-sm font-semibold text-gold tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-2 font-semibold text-ivory">{l.title}</h3>
+                <p className="mt-2 text-sm text-sand leading-relaxed">{l.body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8">
+            <TextLink href={pageHref(locale, "ecosystem")}>{h.ecosystemCta}</TextLink>
+          </div>
         </div>
       </section>
 
-      {/* Industries */}
-      <section className="section border-t border-gold/10" aria-labelledby="home-ind">
+      {/* Innovation */}
+      <section className="section section-alt" aria-labelledby="home-innovation">
         <div className="container-x">
-          <SectionHeading kicker={d.nav.pages.industries} title={h.industriesTitle} lead={h.industriesLead} id="home-ind" />
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {CLUSTERS.map((c) => (
-              <li key={c} className="reveal panel p-7">
-                <h3 className="display-md text-ivory">{d.group.clusters[c].title}</h3>
-                <p className="mt-3 text-sand leading-relaxed">{d.group.clusters[c].body}</p>
-                <p className="mt-5 text-sm text-gold" dir="ltr">{venturesIn(c).map((v) => v.name).join(" · ")}</p>
+          <SectionHeading eyebrow={d.nav.menus.innovation.label} title={h.innovationTitle} lead={h.innovationLead} id="home-innovation" />
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {d.innovation.principles.map((p) => (
+              <li key={p.title} className="card p-6">
+                <h3 className="font-semibold text-ivory">{p.title}</h3>
+                <p className="mt-2 text-sm text-sand leading-relaxed">{p.body}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+            <TextLink href={pageHref(locale, "innovation")}>{d.nav.items.technology}</TextLink>
+            <TextLink href={pageHref(locale, "innovation", "infrastructure")}>{d.nav.items.infrastructure}</TextLink>
+          </div>
+        </div>
+      </section>
+
+      {/* Investment */}
+      <section className="section" aria-labelledby="home-investment">
+        <div className="container-x grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16">
+          <div>
+            <p className="eyebrow mb-4">{d.nav.menus.business.label}</p>
+            <h2 id="home-investment" className="display-lg">
+              {h.investmentTitle}
+            </h2>
+            <p className="lead mt-4">{h.investmentLead}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={pageHref(locale, "investment", "opportunities")} className="btn btn-primary">
+                {d.nav.items.opportunities}
+              </a>
+              <a href={pageHref(locale, "investment")} className="btn btn-secondary">
+                {d.nav.items.approach}
+              </a>
+            </div>
+          </div>
+          <ul className="divide-y divide-line border-y border-line">
+            {d.investment.approach.map((a) => (
+              <li key={a.title} className="py-6 grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2 sm:gap-6">
+                <h3 className="display-md">{a.title}</h3>
+                <p className="text-sand leading-relaxed">{a.body}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* Origin */}
-      <section className="section border-t border-gold/10 overflow-hidden" aria-labelledby="home-origin">
-        <div className="container-x grid lg:grid-cols-2 gap-14 items-center">
-          <div className="reveal">
-            <p className="kicker mb-4">{d.about.nameTitle}</p>
-            <h2 id="home-origin" className="display-lg text-ivory">{h.originTitle}</h2>
-            <p className="lead mt-6">{h.originBody}</p>
-            <a href={pageHref(locale, "about")} className="link-arrow mt-8">
-              {d.nav.pages.about} <span aria-hidden="true" className="rtl-flip inline-block">→</span>
+      {/* Partnerships, Academy, News, Careers */}
+      <section className="section section-alt" aria-label={`${d.nav.items.partnerships}, ${d.nav.items.academy}, ${d.nav.items.news}, ${d.nav.items.careers}`}>
+        <div className="container-x grid sm:grid-cols-2 gap-4">
+          {[
+            { title: d.nav.items.partnerships, body: h.partnersBody, href: pageHref(locale, "partnerships") },
+            { title: d.nav.items.academy, body: h.academyBody, href: pageHref(locale, "academy") },
+            { title: d.nav.items.news, body: h.newsBody, href: pageHref(locale, "news") },
+            { title: d.nav.items.careers, body: h.careersBody, href: pageHref(locale, "careers") },
+          ].map((x) => (
+            <a key={x.href} href={x.href} className="group card card-link p-7 sm:p-8 flex flex-col">
+              <h2 className="display-md group-hover:text-gold-light transition-colors">{x.title}</h2>
+              <p className="mt-3 text-sand leading-relaxed flex-1">{x.body}</p>
+              <span className="text-link mt-6 text-sm">
+                {d.ui.learnMore}
+                <ArrowRight className="w-4 h-4 rtl-flip" strokeWidth={1.75} aria-hidden="true" />
+              </span>
             </a>
-          </div>
-          <div className="reveal">
-            <AfricaMap label={h.originMap} chadLabel={h.chad} />
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* Academy + partnerships */}
-      <section className="section border-t border-gold/10">
-        <div className="container-x grid md:grid-cols-2 gap-4">
-          <a href={pageHref(locale, "academy")} className="reveal panel panel-hover p-9 sm:p-12 flex flex-col">
-            <CompanyLogo src="/logos/TAcademy.webp" name="Toumai Academy" size={56} />
-            <h2 className="display-md text-ivory mt-7">{h.academyTitle}</h2>
-            <p className="text-sand mt-3 leading-relaxed flex-1">{h.academyBody}</p>
-            <span className="link-arrow mt-7 text-sm">{d.ui.learnMore} <span aria-hidden="true" className="rtl-flip inline-block">→</span></span>
-          </a>
-          <a href={pageHref(locale, "partnerships")} className="reveal panel panel-hover p-9 sm:p-12 flex flex-col">
-            <svg viewBox="0 0 56 56" className="w-14 h-14 text-gold" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-              <circle cx="20" cy="28" r="14" />
-              <circle cx="36" cy="28" r="14" />
-            </svg>
-            <h2 className="display-md text-ivory mt-7">{d.nav.pages.partnerships}</h2>
-            <p className="text-sand mt-3 leading-relaxed flex-1">{d.pages.partnerships.lead}</p>
-            <span className="link-arrow mt-7 text-sm">{d.ui.learnMore} <span aria-hidden="true" className="rtl-flip inline-block">→</span></span>
-          </a>
+      {/* Contact & corporate information */}
+      <section className="section" aria-labelledby="home-contact">
+        <div className="container-x grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16">
+          <div>
+            <p className="eyebrow mb-4">{d.nav.menus.contact.label}</p>
+            <h2 id="home-contact" className="display-lg">
+              {h.contactTitle}
+            </h2>
+            <p className="lead mt-4">{h.contactLead}</p>
+            <div className="mt-8">
+              <a href={pageHref(locale, "contact")} className="btn btn-primary">
+                {d.ui.contactUs}
+              </a>
+            </div>
+          </div>
+          <div className="card p-7 sm:p-8">
+            <p className="font-semibold text-ivory">{LEGAL.name}</p>
+            <address className="not-italic mt-5 space-y-4">
+              <p className="flex gap-3 text-sand">
+                <MapPin className="w-5 h-5 text-gold mt-0.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <span lang="fr">{LEGAL.address.full}</span>
+              </p>
+              <p className="flex gap-3 items-center">
+                <Mail className="w-5 h-5 text-gold shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <a href={`mailto:${CONTACT.email}`} className="text-gold-light hover:text-white ltr">
+                  {CONTACT.email}
+                </a>
+              </p>
+              {CONTACT.phones.map((ph) => (
+                <p key={ph.href} className="flex gap-3 items-center">
+                  <Phone className="w-5 h-5 text-gold shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  <a href={ph.href} className="text-ivory hover:text-gold-light ltr">
+                    {ph.display}
+                  </a>
+                </p>
+              ))}
+            </address>
+            <dl className="mt-6 pt-5 border-t border-line grid sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <dt className="text-muted">RCCM</dt>
+                <dd className="text-ivory ltr mt-0.5">{LEGAL.rccm}</dd>
+              </div>
+              <div>
+                <dt className="text-muted">NIF</dt>
+                <dd className="text-ivory ltr mt-0.5">{LEGAL.nif}</dd>
+              </div>
+            </dl>
+            <div className="mt-6">
+              <TextLink href={pageHref(locale, "governance", "corporate-information")} className="text-sm">
+                {d.nav.items.corporateInfo}
+              </TextLink>
+            </div>
+          </div>
         </div>
       </section>
-
-      <CtaBand locale={locale} title={h.ctaTitle} body={h.ctaBody} secondary={{ label: d.nav.pages.investment, href: pageHref(locale, "investment") }} />
     </>
   );
 }

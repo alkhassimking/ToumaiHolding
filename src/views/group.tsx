@@ -2,31 +2,23 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import PageHeader from "@/components/ui/PageHeader";
 import VentureCard from "@/components/ui/VentureCard";
 import CompanyLogo from "@/components/ui/CompanyLogo";
-import { CtaBand, crumbsFor, pageCrumbs } from "./shared";
-import { CONTACT } from "@/config/site";
+import StatusBadge from "@/components/ui/StatusBadge";
+import TextLink from "@/components/ui/TextLink";
+import { CtaBand, StandardHeader, crumbsFor, mailto } from "./shared";
 import { CLUSTERS, listedVentures, venturesIn, activeUrl, type Venture } from "@/data/ventures";
-import { type Locale, getDictionary, pageHref, localePath, fill, PAGE_PATHS } from "@/i18n";
+import { type Locale, getDictionary, pageHref, fill, PAGE_PATHS } from "@/i18n";
 import { jsonLd, ventureJsonLd } from "@/lib/schema";
 
 export function GroupPage({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
-  const m = d.pages.group;
-  const { crumbs, script } = pageCrumbs(locale, "group");
   return (
     <>
-      {script}
-      <PageHeader
-        crumbs={crumbs}
-        kicker={m.kicker}
-        heading={m.heading}
-        lead={m.lead}
-        aside={<p className="text-gold-light text-xl font-semibold">{fill(d.group.count, { count: listedVentures.length })}</p>}
-      />
-      <nav aria-label={d.group.directoryTitle} className="sticky top-[4.5rem] z-30 bg-night/90 backdrop-blur-md border-b border-gold/10">
-        <ul className="container-x flex gap-2 overflow-x-auto py-3 text-sm">
+      <StandardHeader locale={locale} page="group" aside={<p className="text-gold-light text-lg font-semibold">{fill(d.group.count, { count: listedVentures.length })}</p>} />
+      <nav aria-label={d.group.directoryTitle} className="sticky top-[4.5rem] z-30 bg-night/95 border-b border-line">
+        <ul className="container-x flex gap-1 overflow-x-auto py-2 text-sm">
           {CLUSTERS.map((c) => (
             <li key={c} className="shrink-0">
-              <a href={`#${c}`} className="inline-flex items-center h-10 px-4 rounded-full border border-gold/20 text-sand hover:text-gold-light hover:border-gold/50 transition-colors">
+              <a href={`#${c}`} className="inline-flex items-center h-11 px-3 text-sand hover:text-gold-light transition-colors">
                 {d.group.clusters[c].title}
               </a>
             </li>
@@ -34,15 +26,17 @@ export function GroupPage({ locale }: { locale: Locale }) {
         </ul>
       </nav>
       {CLUSTERS.map((c, i) => (
-        <section key={c} id={c} className={`section ${i > 0 ? "border-t border-gold/10" : ""}`} aria-labelledby={`h-${c}`}>
-          <div className="container-x grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-10">
-            <div className="reveal">
-              <h2 id={`h-${c}`} className="display-md text-ivory">{d.group.clusters[c].title}</h2>
-              <p className="mt-3 text-sand">{d.group.clusters[c].body}</p>
+        <section key={c} id={c} className={`section ${i % 2 ? "section-alt" : ""}`} aria-labelledby={`h-${c}`}>
+          <div className="container-x grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-8 lg:gap-12">
+            <div>
+              <h2 id={`h-${c}`} className="display-md">
+                {d.group.clusters[c].title}
+              </h2>
+              <p className="mt-2 text-sand">{d.group.clusters[c].body}</p>
             </div>
             <ul className="grid sm:grid-cols-2 gap-4">
               {venturesIn(c).map((v) => (
-                <li key={v.id} className="reveal">
+                <li key={v.id}>
                   <VentureCard venture={v} locale={locale} />
                 </li>
               ))}
@@ -50,7 +44,13 @@ export function GroupPage({ locale }: { locale: Locale }) {
           </div>
         </section>
       ))}
-      <CtaBand locale={locale} title={d.investment.opportunitiesTitle} body={d.investment.opportunitiesBody} secondary={{ label: d.nav.pages.ecosystem, href: pageHref(locale, "ecosystem") }} />
+      <CtaBand
+        locale={locale}
+        title={d.investment.opportunitiesTitle}
+        body={d.investment.opportunitiesBody}
+        primary={{ label: d.investment.cta, href: mailto(d.contact.inquiries[1].subject) }}
+        secondary={{ label: d.nav.items.ecosystem, href: pageHref(locale, "ecosystem") }}
+      />
     </>
   );
 }
@@ -59,117 +59,130 @@ export function VenturePage({ locale, venture: v }: { locale: Locale; venture: V
   const d = getDictionary(locale);
   const p = d.group.profile;
   const url = activeUrl(v);
-  const siblings = listedVentures.filter((x) => x.id !== v.id);
+  const siblings = venturesIn(v.cluster).filter((x) => x.id !== v.id);
   const { crumbs, script } = crumbsFor(locale, [
     { name: d.nav.pages.group, path: PAGE_PATHS.group },
     { name: v.name, path: `/group/${v.slug}/` },
   ]);
+  const rows: [string, React.ReactNode][] = [
+    [p.sector, v.sector[locale]],
+    [
+      p.cluster,
+      <a key="c" href={`${pageHref(locale, "group")}#${v.cluster}`} className="text-ivory hover:text-gold-light">
+        {d.group.clusters[v.cluster].title}
+      </a>,
+    ],
+    [p.relationship, d.group.relationship[v.relationship]],
+  ];
+  if (v.status) rows.push([p.status, <StatusBadge key="s" status={v.status} label={d.group.status[v.status]} />]);
+  rows.push([
+    p.website,
+    url ? (
+      <a key="w" href={url} target="_blank" rel="noopener noreferrer" className="text-gold-light hover:text-white inline-flex items-center gap-1.5 ltr">
+        {url.replace("https://", "")}
+        <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+        <span className="sr-only">{d.ui.externalLink}</span>
+      </a>
+    ) : v.url ? (
+      <span key="w" className="text-sand">
+        <span className="ltr">{v.url.replace("https://", "")}</span>
+        <span className="block text-sm text-muted">{d.ui.domainPending}</span>
+      </span>
+    ) : (
+      <span key="w" className="text-sand">{d.ui.websiteSoon}</span>
+    ),
+  ]);
+
   return (
     <>
       {script}
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ventureJsonLd(locale, v))} />
       <PageHeader
         crumbs={crumbs}
-        kicker={v.sector[locale]}
+        crumbsLabel={d.ui.breadcrumbLabel}
+        eyebrow={v.sector[locale]}
         heading={v.name}
         lead={v.summary[locale]}
         aside={
-          <div className="panel p-6 grid place-items-center w-40 h-40 sm:w-48 sm:h-48">
-            <CompanyLogo src={v.logo} name={v.name} size={112} />
+          <div className="card grid place-items-center w-36 h-36 sm:w-44 sm:h-44">
+            <CompanyLogo src={v.logo} name={v.name} size={104} />
           </div>
         }
       />
       <section className="section">
         <div className="container-x grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-12">
           <div className="space-y-12">
-            <div className="reveal">
-              <h2 className="kicker mb-4">{p.mission}</h2>
-              <p className="font-display text-[clamp(1.6rem,1.2rem+1.2vw,2.3rem)] leading-snug text-ivory rtl:font-[var(--font-arabic)]">{v.mission[locale]}</p>
+            <div>
+              <h2 className="eyebrow mb-4">{p.mission}</h2>
+              <p className="display-lg">{v.mission[locale]}</p>
             </div>
             {v.focus[locale].length > 0 && (
-              <div className="reveal">
-                <h2 className="kicker mb-5">{p.services}</h2>
-                <ul className="grid sm:grid-cols-2 gap-3">
+              <div>
+                <h2 className="eyebrow mb-4">{p.services}</h2>
+                <ul className="border-t border-line">
                   {v.focus[locale].map((f) => (
-                    <li key={f} className="panel px-5 py-4 text-ivory flex gap-3 items-start">
-                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-gold shrink-0" aria-hidden="true" />
+                    <li key={f} className="py-3.5 border-b border-line text-ivory">
                       {f}
                     </li>
                   ))}
                 </ul>
               </div>
             )}
-            <div className="reveal panel p-8">
-              <h2 className="display-md text-ivory">{p.parentTitle}</h2>
+            <div className="card p-7">
+              <h2 className="display-md">{p.parentTitle}</h2>
               <p className="mt-3 text-sand leading-relaxed">{fill(p.parentBody, { name: v.name })}</p>
-              <a href={pageHref(locale, "investment")} className="link-arrow text-sm mt-5">
-                {d.nav.pages.investment} <span aria-hidden="true" className="rtl-flip inline-block">→</span>
-              </a>
+              <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+                <TextLink href={pageHref(locale, "investment")} className="text-sm">
+                  {d.nav.items.approach}
+                </TextLink>
+                <TextLink href={pageHref(locale, "governance")} className="text-sm">
+                  {d.nav.items.governance}
+                </TextLink>
+              </div>
             </div>
           </div>
-          <aside className="reveal lg:sticky lg:top-28 self-start panel p-8">
-            <dl className="divide-y divide-gold/10">
-              <div className="py-4">
-                <dt className="text-sm text-muted">{p.sector}</dt>
-                <dd className="text-ivory mt-1">{v.sector[locale]}</dd>
-              </div>
-              <div className="py-4">
-                <dt className="text-sm text-muted">{p.cluster}</dt>
-                <dd className="mt-1">
-                  <a href={`${pageHref(locale, "group")}#${v.cluster}`} className="text-ivory hover:text-gold-light">{d.group.clusters[v.cluster].title}</a>
-                </dd>
-              </div>
-              <div className="py-4">
-                <dt className="text-sm text-muted">{p.relationship}</dt>
-                <dd className="text-ivory mt-1">{d.group.relationship[v.relationship]}</dd>
-              </div>
-              <div className="py-4">
-                <dt className="text-sm text-muted">{p.website}</dt>
-                <dd className="mt-1">
-                  {url ? (
-                    <a href={url} target="_blank" rel="noopener noreferrer" className="text-gold-light hover:text-white inline-flex items-center gap-1.5 ltr">
-                      {url.replace("https://", "")}
-                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                      <span className="sr-only">{d.ui.externalLink}</span>
-                    </a>
-                  ) : v.url ? (
-                    <span className="text-sand">
-                      <span className="ltr">{v.url.replace("https://", "")}</span> — {d.ui.domainPending}
-                    </span>
-                  ) : (
-                    <span className="text-sand">{d.ui.websiteSoon}</span>
-                  )}
-                </dd>
-              </div>
+          <aside className="lg:sticky lg:top-28 self-start card p-7">
+            <dl className="divide-y divide-line">
+              {rows.map(([k, val]) => (
+                <div key={k} className="py-3.5 first:pt-0">
+                  <dt className="text-sm text-muted">{k}</dt>
+                  <dd className="text-ivory mt-1">{val}</dd>
+                </div>
+              ))}
             </dl>
             <div className="mt-6 flex flex-col gap-3">
               {url && (
                 <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                  {d.ui.visitSite} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  {d.ui.visitSite}
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="sr-only">{d.ui.externalLink}</span>
                 </a>
               )}
-              <a href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(v.name)}`} className="btn btn-ghost">
-                <Mail className="w-4 h-4" aria-hidden="true" /> {p.contact}
+              <a href={mailto(v.name)} className="btn btn-secondary">
+                <Mail className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                {p.contact}
               </a>
             </div>
           </aside>
         </div>
       </section>
-      <section className="section border-t border-gold/10" aria-labelledby="siblings">
-        <div className="container-x">
-          <h2 id="siblings" className="display-md text-ivory mb-8">{p.siblings}</h2>
-          <ul className="flex flex-wrap gap-2.5">
-            {siblings.map((s) => (
-              <li key={s.id}>
-                <a href={localePath(locale, `/group/${s.slug}/`)} className="flex items-center gap-2.5 ps-2 pe-4 py-2 rounded-full border border-gold/15 hover:border-gold/50 transition-colors">
-                  <CompanyLogo src={s.logo} name={s.name} size={30} />
-                  <span className="text-sm text-ivory" dir="ltr">{s.name}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {siblings.length > 0 && (
+        <section className="section section-alt" aria-labelledby="siblings">
+          <div className="container-x">
+            <h2 id="siblings" className="display-md mb-6">
+              {d.group.clusters[v.cluster].title}
+            </h2>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {siblings.map((s) => (
+                <li key={s.id}>
+                  <VentureCard venture={s} locale={locale} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+      <CtaBand alt={siblings.length === 0} locale={locale} title={d.nav.pages.group} body={d.pages.group.lead} primary={{ label: d.ui.viewAll, href: pageHref(locale, "group") }} />
     </>
   );
 }

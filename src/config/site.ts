@@ -1,37 +1,37 @@
 /**
- * Central site configuration — single source of truth for the domain,
+ * Central site configuration: single source of truth for the domain,
  * brand, legal identity, contact details and social links.
- * Legal data: management brief of 05/12/2026 ("Section 1").
+ * Legal data: management briefs of 05/12/2026 and 06/12/2026.
  */
 
 export const SITE_URL = "https://toumai.td";
 
 export const BRAND = {
-  /** Public brand — always "TOUMAI" in public-facing content. */
+  /** Public brand: always "TOUMAI" in public-facing content. */
   name: "TOUMAI",
   nameAr: "توماي",
-  /** Group name, used only in historical / corporate context. */
+  /** Former public name, kept only as a search alias (JSON-LD alternateName). */
   group: "Toumai Holding",
   groupAr: "توماي القابضة",
   previousDomain: "toumaiholding.com",
 } as const;
 
 export const LEGAL = {
-  /** Legal company name — use only in legal / corporate disclosures. */
+  /** Legal company name: use wherever formal corporate identification is required. */
   name: "TOUMAI HOLDING CAPITAL",
   /** Legal form, from the RCCM extract (société anonyme pluripersonnelle). */
   form: { fr: "Société anonyme (SA)", en: "Public limited company (SA)", ar: "شركة مساهمة (SA)" },
   rccm: "TD-NDJ-01-2026-B14-00066",
   nif: "9070154M",
   address: {
-    full: "Rue 2ème Voie de Contournement, Diguel, 2ème Carré du 8ème Arrondissement, 270108 · N’Djamena · Tchad",
+    full: "Rue 2ème Voie de Contournement, Diguel, 2ème Carré du 8ème Arrondissement, 270108, N’Djamena, Tchad",
     street: "Rue 2ème Voie de Contournement, Diguel, 2ème Carré du 8ème Arrondissement",
     postalCode: "270108",
     locality: "N’Djamena",
     country: "TD",
   },
   /**
-   * Registered business activity — original official wording (RCCM).
+   * Registered corporate purpose: original official wording (RCCM).
    * Shown verbatim in the legal section; professional translations of it
    * live in the content dictionaries (`activity.statement`).
    */
@@ -65,7 +65,7 @@ export const ASSETS = {
   logo: "/brand/toumai-symbol.webp",
   logoPng: "/brand/toumai-symbol.png",
   /** Open Graph image per language: /brand/og-{locale}.jpg */
-  version: "20261206a",
+  version: "20261206b",
 } as const;
 
 export const THEME_COLOR = "#0a1526";

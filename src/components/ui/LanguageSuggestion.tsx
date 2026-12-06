@@ -62,11 +62,11 @@ export default function LanguageSuggestion({ locale, messages }: Props) {
       aria-label={m.langName}
       lang={target}
       dir={target === "ar" ? "rtl" : "ltr"}
-      className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:end-6 sm:max-w-md z-[60] panel bg-night-2/95 backdrop-blur-md p-4 shadow-2xl flex flex-wrap items-center gap-3"
+      className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:end-6 sm:max-w-md z-[60] card !bg-night-2 p-4 shadow-[0_12px_32px_rgba(0,0,0,0.35)] flex flex-wrap items-center gap-3"
     >
       <p className="text-sm text-ivory flex-1 min-w-[12rem]">{m.text}</p>
       <div className="flex gap-2">
-        <a href={href} hrefLang={target} onClick={remember} className="btn btn-primary !min-h-10 !px-4 !py-2 text-sm">
+        <a href={href} hrefLang={target} onClick={remember} className="btn btn-primary btn-sm">
           {m.action}
         </a>
         <button
@@ -75,7 +75,7 @@ export default function LanguageSuggestion({ locale, messages }: Props) {
             remember();
             setHidden(true);
           }}
-          className="btn btn-ghost !min-h-10 !px-4 !py-2 text-sm"
+          className="btn btn-secondary btn-sm"
         >
           {m.dismiss}
         </button>

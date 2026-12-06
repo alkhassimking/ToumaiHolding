@@ -22,7 +22,7 @@ const detect = `(function(){try{var s=["fr","ar","en"],l=navigator.languages&&na
 
 export default function RootPage() {
   return (
-    <main className="min-h-[100svh] grid place-items-center px-6 glow-top">
+    <main className="min-h-[100svh] grid place-items-center px-6">
       <script dangerouslySetInnerHTML={{ __html: detect }} />
       <noscript>
         <meta httpEquiv="refresh" content="0; url=/fr/" />
@@ -32,7 +32,7 @@ export default function RootPage() {
         <ul className="mt-10 flex flex-wrap justify-center gap-3">
           {locales.map((l) => (
             <li key={l}>
-              <a href={`/${l}/`} hrefLang={l} lang={l} dir={getDir(l)} className="btn btn-ghost min-w-36">
+              <a href={`/${l}/`} hrefLang={l} lang={l} dir={getDir(l)} className="btn btn-secondary min-w-36">
                 {getDictionary(l).langName}
               </a>
             </li>

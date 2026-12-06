@@ -3,6 +3,7 @@ export type Locale = "fr" | "ar" | "en";
 export type PageKey =
   | "home"
   | "about"
+  | "governance"
   | "group"
   | "industries"
   | "ecosystem"
@@ -22,6 +23,31 @@ export type ClusterId = "finance" | "infrastructure" | "mobility" | "technology"
 
 /** Relationship of a venture with the parent company (set only when confirmed). */
 export type Relationship = "ecosystem" | "subsidiary" | "participation" | "brand" | "project";
+
+/** Operational status, shown only when verified. */
+export type VentureStatus = "operating" | "development";
+
+/** Top-level navigation groups. */
+export type MenuId = "group" | "business" | "innovation" | "media" | "contact";
+
+/** Navigation entries (see src/config/navigation.ts for destinations). */
+export type NavItemId =
+  | "about"
+  | "governance"
+  | "ecosystem"
+  | "sectors"
+  | "approach"
+  | "companies"
+  | "opportunities"
+  | "partnerships"
+  | "technology"
+  | "infrastructure"
+  | "innovationApproach"
+  | "academy"
+  | "news"
+  | "careers"
+  | "contactUs"
+  | "corporateInfo";
 
 export interface TitledText {
   title: string;
@@ -52,68 +78,73 @@ export interface Dictionary {
     learnMore: string;
     visitSite: string;
     viewAll: string;
-    backTo: string;
     websiteSoon: string;
     domainPending: string;
-    explore: string;
     contactUs: string;
     email: string;
     phone: string;
     address: string;
     breadcrumbHome: string;
+    breadcrumbLabel: string;
     externalLink: string;
+    openMenu: string;
   };
   nav: {
+    /** Accessible name of the logo link; must contain the visible word "TOUMAI". */
     home: string;
-    groupMenu: string;
-    groupMenuIntro: string;
-    activityMenu: string;
-    activityMenuIntro: string;
-    companiesMenu: string;
+    menus: Record<MenuId, { label: string; intro: string }>;
+    items: Record<NavItemId, string>;
     pages: Record<PageKey, string>;
   };
   pages: Record<PageKey, PageMeta>;
   home: {
-    heroKicker: string;
     heroTitle: string;
-    heroLead: string;
+    heroLead: string[];
     heroPrimary: string;
     heroSecondary: string;
-    heroLegal: string;
-    pillars: TitledText[];
+    facts: { hqLabel: string; hqValue: string; companies: string; sectors: string };
+    mapCaption: string;
+    chad: string;
+    introTitle: string;
+    introBody: string[];
+    nameTitle: string;
+    nameBody: string;
     groupTitle: string;
     groupLead: string;
     ecosystemTitle: string;
     ecosystemLead: string;
-    industriesTitle: string;
-    industriesLead: string;
-    originTitle: string;
-    originBody: string;
-    originMap: string;
-    chad: string;
-    academyTitle: string;
+    ecosystemCta: string;
+    innovationTitle: string;
+    innovationLead: string;
+    investmentTitle: string;
+    investmentLead: string;
+    partnersBody: string;
     academyBody: string;
-    ctaTitle: string;
-    ctaBody: string;
+    newsBody: string;
+    careersBody: string;
+    contactTitle: string;
+    contactLead: string;
   };
   activity: {
+    kicker: string;
     title: string;
-    intro: string;
+    registeredLabel: string;
+    registeredIntro: string;
     statement: string;
-    registeredBadge: string;
+    componentsTitle: string;
+    components: string[];
+    strategyLabel: string;
+    strategy: string;
     officialWording: string;
-    cards: TitledText[];
+    note: string;
     parentTitle: string;
     parentBody: string;
     structureTitle: string;
     structure: TitledText[];
-    note: string;
   };
   about: {
     storyTitle: string;
     story: string[];
-    nameTitle: string;
-    nameBody: string;
     visionTitle: string;
     vision: string;
     missionTitle: string;
@@ -123,17 +154,28 @@ export interface Dictionary {
     profileTitle: string;
     profile: { label: string; value: string }[];
   };
+  governance: {
+    structureTitle: string;
+    structure: TitledText[];
+    principlesTitle: string;
+    principles: TitledText[];
+    relationshipsTitle: string;
+    relationshipsBody: string;
+    infoTitle: string;
+    infoIntro: string;
+  };
   group: {
     directoryTitle: string;
     count: string;
     clusters: Record<ClusterId, TitledText>;
     relationship: Record<Relationship, string>;
+    status: Record<VentureStatus, string>;
     profile: {
-      overview: string;
       sector: string;
       mission: string;
       services: string;
       relationship: string;
+      status: string;
       website: string;
       cluster: string;
       parentTitle: string;
@@ -147,10 +189,19 @@ export interface Dictionary {
     hub: string;
     hubSub: string;
     hint: string;
+    mapTitle: string;
     layersTitle: string;
     layers: TitledText[];
   };
-  innovation: { pillarsTitle: string; pillars: TitledText[]; principlesTitle: string; principles: TitledText[] };
+  innovation: {
+    pillarsTitle: string;
+    pillars: TitledText[];
+    infrastructureTitle: string;
+    infrastructureLead: string;
+    infrastructure: TitledText[];
+    principlesTitle: string;
+    principles: TitledText[];
+  };
   investment: {
     roleTitle: string;
     roleBody: string;
@@ -158,6 +209,7 @@ export interface Dictionary {
     approach: TitledText[];
     opportunitiesTitle: string;
     opportunitiesBody: string;
+    opportunities: TitledText[];
     cta: string;
   };
   partnerships: { typesTitle: string; types: TitledText[]; principlesTitle: string; principles: string[]; cta: string };
@@ -188,7 +240,6 @@ export interface Dictionary {
     updated: string;
     notice: {
       intro: string;
-      publisher: string;
       name: string;
       brand: string;
       form: string;
@@ -196,6 +247,7 @@ export interface Dictionary {
       nif: string;
       address: string;
       email: string;
+      phone: string;
       activity: string;
       activityNote: string;
       hosting: string;
@@ -208,12 +260,9 @@ export interface Dictionary {
   };
   footer: {
     tagline: string;
-    groupCol: string;
-    companiesCol: string;
-    legalCol: string;
-    contactCol: string;
+    cols: { group: string; investments: string; innovation: string; companies: string; legal: string; contact: string };
     rights: string;
-    registration: string;
     social: string;
+    legalId: string;
   };
 }

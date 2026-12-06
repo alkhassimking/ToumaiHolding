@@ -4,56 +4,43 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Brand from "@/components/ui/Brand";
-import CompanyLogo from "@/components/ui/CompanyLogo";
-import type { Locale } from "@/i18n/types";
+import type { Locale, MenuId } from "@/i18n/types";
 
 export interface NavLink {
   label: string;
   href: string;
 }
-export interface NavCompany {
-  name: string;
-  href: string;
-  logo: string | null;
-  sector: string;
+export interface NavMenu {
+  id: MenuId;
+  label: string;
+  intro: string;
+  items: NavLink[];
 }
 export interface HeaderProps {
   locale: Locale;
   homeHref: string;
   homeLabel: string;
-  menuLabel: string;
+  navLabel: string;
+  openLabel: string;
   closeLabel: string;
   languageLabel: string;
-  group: { label: string; intro: string; links: NavLink[]; companiesLabel: string; companies: NavCompany[]; viewAll: NavLink };
-  activity: { label: string; intro: string; links: NavLink[] };
-  links: NavLink[];
-  contact: NavLink;
+  menus: NavMenu[];
   languages: { locale: Locale; short: string; name: string }[];
 }
-
-type MenuId = "group" | "activity" | null;
 
 function rememberLanguage() {
   try {
     sessionStorage.setItem("toumai-lang-chosen", "1");
   } catch {
-    /* ignore */
+    /* storage unavailable: nothing to remember */
   }
 }
 
 export default function Header(p: HeaderProps) {
   const pathname = usePathname() || p.homeHref;
-  const [open, setOpen] = useState<MenuId>(null);
+  const [open, setOpen] = useState<MenuId | null>(null);
   const [mobile, setMobile] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -81,13 +68,11 @@ export default function Header(p: HeaderProps) {
   }, [mobile]);
 
   const langHref = (l: Locale) => pathname.replace(/^\/(fr|ar|en)(?=\/|$)/, `/${l}`);
-  const isCurrent = (href: string) => pathname === href;
-  const solid = scrolled || open !== null || mobile;
+  const current = (href: string) => href.split("#")[0] === pathname && !href.includes("#");
+  const menuActive = (m: NavMenu) => m.items.some((i) => !i.href.includes("#") && i.href === pathname);
 
-  const toggle = (id: Exclude<MenuId, null>) => setOpen((o) => (o === id ? null : id));
-
-  const langSwitch = (className = "") => (
-    <nav aria-label={p.languageLabel} className={`flex items-center rounded-full border border-gold/20 p-1 ${className}`}>
+  const langSwitch = (
+    <nav aria-label={p.languageLabel} className="flex w-fit items-center border border-line rounded-[2px]">
       {p.languages.map((l) => (
         <a
           key={l.locale}
@@ -97,8 +82,8 @@ export default function Header(p: HeaderProps) {
           onClick={rememberLanguage}
           title={l.name}
           aria-current={l.locale === p.locale ? "true" : undefined}
-          className={`min-w-10 h-9 px-2.5 grid place-items-center rounded-full text-[0.8rem] font-semibold transition-colors ${
-            l.locale === p.locale ? "bg-gold/20 text-gold-light" : "text-sand hover:text-gold-light"
+          className={`min-w-11 h-10 px-2 grid place-items-center text-[0.8rem] font-semibold transition-colors ${
+            l.locale === p.locale ? "bg-ivory/10 text-gold-light" : "text-sand hover:text-gold-light"
           }`}
         >
           <span aria-hidden="true">{l.short}</span>
@@ -109,166 +94,94 @@ export default function Header(p: HeaderProps) {
   );
 
   return (
-    <header
-      ref={ref}
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        solid ? "bg-night/90 backdrop-blur-xl border-b border-gold/10" : "bg-gradient-to-b from-night/80 to-transparent"
-      }`}
-    >
-      <div className="container-x flex items-center justify-between gap-4 h-[4.5rem]">
+    <header ref={ref} className="fixed inset-x-0 top-0 z-50 bg-night border-b border-line">
+      <div className="container-x flex items-center justify-between gap-6 h-[4.5rem]">
         <a href={p.homeHref} aria-label={p.homeLabel} className="shrink-0">
-          <Brand size={34} />
+          <Brand size={32} />
         </a>
 
         {/* Desktop */}
-        <nav aria-label={p.menuLabel} className="hidden lg:flex items-center gap-1">
-          {(["group", "activity"] as const).map((id) => (
-            <button
-              key={id}
-              type="button"
-              aria-expanded={open === id}
-              aria-controls={`mega-${id}`}
-              onClick={() => toggle(id)}
-              className={`inline-flex items-center gap-1.5 px-4 h-11 rounded-full text-[0.92rem] transition-colors ${
-                open === id ? "text-gold-light bg-gold/10" : "text-ivory/90 hover:text-gold-light"
-              }`}
-            >
-              {p[id].label}
-              <ChevronDown className={`w-4 h-4 transition-transform ${open === id ? "rotate-180" : ""}`} aria-hidden="true" />
-            </button>
-          ))}
-          {p.links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              aria-current={isCurrent(l.href) ? "page" : undefined}
-              className="px-4 h-11 inline-flex items-center rounded-full text-[0.92rem] text-ivory/90 hover:text-gold-light transition-colors aria-[current=page]:text-gold-light"
-            >
-              {l.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="hidden lg:flex items-center gap-3">
-          {langSwitch()}
-          <a href={p.contact.href} className="btn btn-ghost !min-h-11 !py-2 text-sm">
-            {p.contact.label}
-          </a>
-        </div>
-
-        <button
-          type="button"
-          className="lg:hidden grid place-items-center w-12 h-12 rounded-full border border-gold/25 text-gold-light"
-          aria-expanded={mobile}
-          aria-controls="mobile-nav"
-          onClick={() => setMobile((m) => !m)}
-        >
-          {mobile ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
-          <span className="sr-only">{mobile ? p.closeLabel : p.menuLabel}</span>
-        </button>
-      </div>
-
-      {/* Mega menu: group */}
-      <div id="mega-group" data-open={open === "group"} className="mega hidden lg:block absolute inset-x-0 top-full bg-night/97 backdrop-blur-xl border-b border-gold/15" hidden={open !== "group"}>
-        <div className="container-x py-10 grid grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-12">
-          <div>
-            <p className="font-display text-3xl text-ivory">{p.group.label}</p>
-            <p className="text-sand mt-3 text-sm leading-relaxed">{p.group.intro}</p>
-            <ul className="mt-6 space-y-1">
-              {p.group.links.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="flex items-center justify-between py-2.5 border-b border-gold/10 text-ivory hover:text-gold-light">
-                    {l.label} <span aria-hidden="true" className="rtl-flip inline-block text-gold">→</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="kicker mb-5">{p.group.companiesLabel}</p>
-            <ul className="grid grid-cols-3 gap-2">
-              {p.group.companies.map((c) => (
-                <li key={c.href}>
-                  <a href={c.href} className="flex items-center gap-3 p-3 rounded-xl hover:bg-gold/8 border border-transparent hover:border-gold/20 transition-colors">
-                    <CompanyLogo src={c.logo} name={c.name} size={36} />
-                    <span className="min-w-0">
-                      <span className="block text-ivory text-sm font-semibold" dir="ltr">{c.name}</span>
-                      <span className="block text-muted text-xs truncate">{c.sector}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <a href={p.group.viewAll.href} className="link-arrow text-sm mt-5">
-              {p.group.viewAll.label} <span aria-hidden="true" className="rtl-flip inline-block">→</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Mega menu: activities */}
-      <div id="mega-activity" data-open={open === "activity"} className="mega hidden lg:block absolute inset-x-0 top-full bg-night/97 backdrop-blur-xl border-b border-gold/15" hidden={open !== "activity"}>
-        <div className="container-x py-10 grid grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-12">
-          <div>
-            <p className="font-display text-3xl text-ivory">{p.activity.label}</p>
-            <p className="text-sand mt-3 text-sm leading-relaxed">{p.activity.intro}</p>
-          </div>
-          <ul className="grid grid-cols-2 gap-3">
-            {p.activity.links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className="block panel panel-hover p-5">
-                  <span className="font-display text-xl text-ivory">{l.label}</span>
-                  <span aria-hidden="true" className="rtl-flip inline-block text-gold ms-2">→</span>
-                </a>
+        <nav aria-label={p.navLabel} className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {p.menus.map((m) => (
+              <li key={m.id} className="relative">
+                <button
+                  type="button"
+                  aria-expanded={open === m.id}
+                  aria-controls={`menu-${m.id}`}
+                  onClick={() => setOpen((o) => (o === m.id ? null : m.id))}
+                  className={`inline-flex items-center gap-1.5 px-3.5 h-11 text-[0.9rem] font-medium transition-colors ${
+                    open === m.id || menuActive(m) ? "text-gold-light" : "text-ivory/90 hover:text-gold-light"
+                  }`}
+                >
+                  {m.label}
+                  <ChevronDown className={`w-4 h-4 transition-transform ${open === m.id ? "rotate-180" : ""}`} strokeWidth={1.75} aria-hidden="true" />
+                </button>
+                <div
+                  id={`menu-${m.id}`}
+                  hidden={open !== m.id}
+                  className={`dropdown absolute top-[calc(100%+0.85rem)] w-[20rem] card bg-night-2 p-5 shadow-[0_12px_32px_rgba(0,0,0,0.35)] ${
+                    m.id === "contact" || m.id === "media" ? "end-0" : "start-0"
+                  }`}
+                >
+                  <p className="text-sm text-muted leading-relaxed mb-3">{m.intro}</p>
+                  <ul>
+                    {m.items.map((l) => (
+                      <li key={l.href}>
+                        <a
+                          href={l.href}
+                          onClick={() => setOpen(null)}
+                          aria-current={current(l.href) ? "page" : undefined}
+                          className="block py-2.5 border-t border-line text-ivory hover:text-gold-light aria-[current=page]:text-gold-light transition-colors"
+                        >
+                          {l.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
+
+        <div className="hidden lg:block">{langSwitch}</div>
+
+        <button
+          type="button"
+          className="lg:hidden grid place-items-center w-12 h-12 border border-line rounded-[2px] text-ivory"
+          aria-expanded={mobile}
+          aria-controls="mobile-nav"
+          onClick={() => setMobile((v) => !v)}
+        >
+          {mobile ? <X className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /> : <Menu className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />}
+          <span className="sr-only">{mobile ? p.closeLabel : p.openLabel}</span>
+        </button>
       </div>
 
       {/* Mobile */}
-      <div id="mobile-nav" hidden={!mobile} className="lg:hidden fixed inset-x-0 top-[4.5rem] bottom-0 bg-night overflow-y-auto border-t border-gold/10">
-        <nav aria-label={p.menuLabel} className="container-x py-8 space-y-8">
-          {(["group", "activity"] as const).map((id) => (
-            <div key={id}>
-              <p className="kicker mb-3">{p[id].label}</p>
+      <div id="mobile-nav" hidden={!mobile} className="lg:hidden fixed inset-x-0 top-[4.5rem] bottom-0 bg-night overflow-y-auto overscroll-contain border-t border-line">
+        <nav aria-label={p.navLabel} className="container-x py-6">
+          <div className="pb-6">{langSwitch}</div>
+          {p.menus.map((m) => (
+            <div key={m.id} className="py-5 border-t border-line">
+              <p className="eyebrow mb-2">{m.label}</p>
               <ul>
-                {p[id].links.map((l) => (
+                {m.items.map((l) => (
                   <li key={l.href}>
-                    <a href={l.href} className="flex items-center justify-between py-3.5 border-b border-gold/10 text-lg text-ivory" onClick={() => setMobile(false)}>
-                      {l.label} <span aria-hidden="true" className="rtl-flip inline-block text-gold">→</span>
+                    <a
+                      href={l.href}
+                      onClick={() => setMobile(false)}
+                      aria-current={current(l.href) ? "page" : undefined}
+                      className="flex items-center min-h-12 text-[1.05rem] text-ivory aria-[current=page]:text-gold-light"
+                    >
+                      {l.label}
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
-          <ul>
-            {p.links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className="flex items-center justify-between py-3.5 border-b border-gold/10 text-lg text-ivory" onClick={() => setMobile(false)}>
-                  {l.label} <span aria-hidden="true" className="rtl-flip inline-block text-gold">→</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div>
-            <p className="kicker mb-3">{p.group.companiesLabel}</p>
-            <ul className="grid grid-cols-2 gap-2">
-              {p.group.companies.map((c) => (
-                <li key={c.href}>
-                  <a href={c.href} className="flex items-center gap-2.5 p-2.5 rounded-xl border border-gold/10" onClick={() => setMobile(false)}>
-                    <CompanyLogo src={c.logo} name={c.name} size={30} />
-                    <span className="text-sm text-ivory" dir="ltr">{c.name}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-10">
-            {langSwitch()}
-            <a href={p.contact.href} className="btn btn-primary">{p.contact.label}</a>
-          </div>
         </nav>
       </div>
     </header>

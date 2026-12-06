@@ -12,9 +12,10 @@ activity and the companies and ventures of its ecosystem.
 ## Stack
 
 - Next.js 16 (App Router), **static export** (`out/`) for Cloudflare Pages
-- React 19, TypeScript (strict), Tailwind CSS 4. No animation or 3D library:
-  motion is CSS-only and respects `prefers-reduced-motion`.
-- Self-hosted fonts (Cormorant Garamond, Manrope, Noto Sans Arabic, OFL)
+- React 19, TypeScript (strict), Tailwind CSS 4. No animation or 3D library;
+  the design is deliberately restrained (no glow, gradients or decorative strokes).
+- Self-hosted fonts (EB Garamond, Manrope, Noto Sans Arabic, OFL)
+- Map of Africa from Natural Earth (public domain), equal-area projection
 - Zero-dependency tests (`node:test`) on the built site
 
 ## Languages and URLs
@@ -40,9 +41,10 @@ JSON-LD.
 |---|---|
 | Home | `/` |
 | About | `/about/` |
-| Our Group (directory) | `/group/` |
+| Corporate Governance (and Corporate Information `#corporate-information`) | `/governance/` |
+| Our Companies (directory by sector) | `/group/` |
 | Company profile | `/group/<slug>/` |
-| Industries | `/industries/` |
+| Business Sectors | `/industries/` |
 | Ecosystem (interactive map) | `/ecosystem/` |
 | Innovation & Technology | `/innovation/` |
 | Investment & Ventures | `/investment/` |
@@ -59,6 +61,7 @@ JSON-LD.
 | What | File |
 |---|---|
 | Domain, brand, legal identity, registered activity, contact, social links | `src/config/site.ts` (single source of truth) |
+| Header menus and footer link columns | `src/config/navigation.ts` |
 | Companies & ventures (add / hide / update) | `src/data/ventures.ts`, see [docs/VENTURES.md](docs/VENTURES.md) |
 | News articles, job openings | `src/data/news.ts` (empty lists show a clean empty state) |
 | Texts (FR / AR / EN) | `src/i18n/dictionaries/*.ts` (typed by `src/i18n/types.ts`) |
@@ -77,6 +80,7 @@ npm test                 # integration tests on out/ (run after build)
 npm start                # serve out/ locally
 npm run optimize:images  # regenerate WebP logos from the PNG originals
 npm run brand:assets     # regenerate favicons and OG images (Python + Pillow)
+node scripts/generate-africa-map.mjs  # regenerate the Africa map (see the script header)
 ```
 
 CI (`.github/workflows/ci.yml`) runs lint, typecheck, build, tests and

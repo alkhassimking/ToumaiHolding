@@ -1,40 +1,43 @@
-import { CONTACT } from "@/config/site";
-import PageHeader from "@/components/ui/PageHeader";
 import SectionHeading from "@/components/ui/SectionHeading";
 import EcosystemMap from "@/components/ui/EcosystemMap";
 import ActivitySection from "@/components/ui/ActivitySection";
 import CompanyLogo from "@/components/ui/CompanyLogo";
-import { CtaBand, pageCrumbs } from "./shared";
+import StatusBadge from "@/components/ui/StatusBadge";
+import TextLink from "@/components/ui/TextLink";
+import { CtaBand, StandardHeader, mailto } from "./shared";
 import { mapProps } from "./home";
 import { CLUSTERS, venturesIn, getVenture } from "@/data/ventures";
 import { type Locale, getDictionary, pageHref, localePath } from "@/i18n";
 
-const mail = (subject: string) => `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}`;
-
 export function IndustriesPage({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
-  const m = d.pages.industries;
-  const { crumbs, script } = pageCrumbs(locale, "industries");
   return (
     <>
-      {script}
-      <PageHeader crumbs={crumbs} kicker={m.kicker} heading={m.heading} lead={m.lead} />
+      <StandardHeader locale={locale} page="industries" />
       <section className="section">
         <div className="container-x">
-          <ol className="grid md:grid-cols-2 gap-5">
-            {CLUSTERS.map((c) => (
-              <li key={c} id={c} className="reveal panel p-8 sm:p-10">
-                <h2 className="display-md text-ivory">{d.group.clusters[c].title}</h2>
-                <p className="mt-3 text-sand leading-relaxed">{d.group.clusters[c].body}</p>
-                <p className="mt-7 text-xs text-muted font-semibold uppercase tracking-[0.16em] rtl:tracking-normal">{d.industries.companies}</p>
-                <ul className="mt-3 space-y-2">
+          <ol className="grid md:grid-cols-2 gap-4">
+            {CLUSTERS.map((c, i) => (
+              <li key={c} id={c} className="card p-7 sm:p-8">
+                <span className="block text-sm font-semibold text-gold tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <h2 className="display-md mt-2">{d.group.clusters[c].title}</h2>
+                <p className="mt-2 text-sand leading-relaxed">{d.group.clusters[c].body}</p>
+                <p className="mt-6 text-sm text-muted">{d.industries.companies}</p>
+                <ul className="mt-2 border-t border-line">
                   {venturesIn(c).map((v) => (
-                    <li key={v.id}>
-                      <a href={localePath(locale, `/group/${v.slug}/`)} className="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gold/8 transition-colors">
-                        <CompanyLogo src={v.logo} name={v.name} size={38} />
-                        <span>
-                          <span className="block text-ivory font-semibold" dir="ltr">{v.name}</span>
+                    <li key={v.id} className="border-b border-line">
+                      <a href={localePath(locale, `/group/${v.slug}/`)} className="group flex items-center gap-3 py-3">
+                        <CompanyLogo src={v.logo} name={v.name} size={34} />
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-ivory font-semibold group-hover:text-gold-light transition-colors" dir="ltr">
+                            {v.name}
+                          </span>
                           <span className="block text-sm text-muted">{v.sector[locale]}</span>
+                          {v.status && (
+                            <span className="block mt-1.5">
+                              <StatusBadge status={v.status} label={d.group.status[v.status]} />
+                            </span>
+                          )}
                         </span>
                       </a>
                     </li>
@@ -43,51 +46,36 @@ export function IndustriesPage({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ol>
-          <p className="mt-10 text-sm text-muted max-w-3xl reveal">{d.industries.note}</p>
+          <p className="mt-8 text-sm text-muted max-w-3xl">{d.industries.note}</p>
         </div>
       </section>
-      <CtaBand locale={locale} title={d.home.ctaTitle} body={d.home.ctaBody} />
+      <CtaBand alt locale={locale} title={d.home.contactTitle} body={d.home.contactLead} secondary={{ label: d.nav.items.ecosystem, href: pageHref(locale, "ecosystem") }} />
     </>
   );
 }
 
 export function EcosystemPage({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
-  const m = d.pages.ecosystem;
-  const { crumbs, script } = pageCrumbs(locale, "ecosystem");
   return (
     <>
-      {script}
-      <PageHeader crumbs={crumbs} kicker={m.kicker} heading={m.heading} lead={m.lead} />
-      <section className="section overflow-hidden">
+      <StandardHeader locale={locale} page="ecosystem" />
+      <section className="section overflow-hidden" aria-labelledby="eco-map">
         <div className="container-x">
+          <h2 id="eco-map" className="sr-only">
+            {d.ecosystem.mapTitle}
+          </h2>
           <EcosystemMap {...mapProps(locale)} />
-        </div>
-      </section>
-      <section className="section border-t border-gold/10" aria-labelledby="layers">
-        <div className="container-x">
-          <SectionHeading title={d.ecosystem.layersTitle} id="layers" />
-          <ul className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {d.ecosystem.layers.map((l) => (
-              <li key={l.title} className="reveal panel p-7">
-                <h3 className="display-md text-ivory">{l.title}</h3>
-                <p className="mt-3 text-sand leading-relaxed">{l.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-      <section className="section border-t border-gold/10" aria-labelledby="clusters">
-        <div className="container-x">
-          <SectionHeading title={d.group.directoryTitle} id="clusters" />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* On small screens the map's company markers are too small to tap: list them by sector. */}
+          <div className="md:hidden mt-10 grid gap-6">
             {CLUSTERS.map((c) => (
-              <div key={c} className="reveal border-t border-gold/30 pt-5">
-                <p className="font-semibold text-gold-light">{d.group.clusters[c].title}</p>
-                <ul className="mt-3 space-y-1.5">
+              <div key={c}>
+                <h3 className="text-gold-light font-semibold">{d.group.clusters[c].title}</h3>
+                <ul className="mt-1">
                   {venturesIn(c).map((v) => (
                     <li key={v.id}>
-                      <a href={localePath(locale, `/group/${v.slug}/`)} className="text-sand hover:text-gold-light" dir="ltr">{v.name}</a>
+                      <a href={localePath(locale, `/group/${v.slug}/`)} className="flex items-center min-h-11 text-ivory border-b border-line" dir="ltr">
+                        {v.name}
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -96,32 +84,46 @@ export function EcosystemPage({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+      <section className="section section-alt" aria-labelledby="layers">
+        <div className="container-x">
+          <SectionHeading title={d.ecosystem.layersTitle} id="layers" />
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {d.ecosystem.layers.map((l, i) => (
+              <li key={l.title} className="card p-6">
+                <span className="block text-sm font-semibold text-gold tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-2 font-semibold text-ivory">{l.title}</h3>
+                <p className="mt-2 text-sm text-sand leading-relaxed">{l.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <CtaBand locale={locale} title={d.nav.pages.group} body={d.pages.group.lead} primary={{ label: d.ui.viewAll, href: pageHref(locale, "group") }} secondary={{ label: d.nav.items.sectors, href: pageHref(locale, "industries") }} />
     </>
   );
 }
 
 const PILLAR_VENTURE = ["toumaipost", "toumaipay", "toumaihost", "tami-ai", "toumaigo", "toumai-tech"];
+const INFRA_VENTURE = ["toumaipost", "toumaipay", "toumaihost"];
 
 export function InnovationPage({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
-  const m = d.pages.innovation;
-  const { crumbs, script } = pageCrumbs(locale, "innovation");
+  const n = d.innovation;
   return (
     <>
-      {script}
-      <PageHeader crumbs={crumbs} kicker={m.kicker} heading={m.heading} lead={m.lead} />
-      <section className="section" aria-labelledby="pillars">
+      <StandardHeader locale={locale} page="innovation" />
+      <section className="section" id="technology" aria-labelledby="pillars">
         <div className="container-x">
-          <SectionHeading title={d.innovation.pillarsTitle} id="pillars" />
+          <SectionHeading title={n.pillarsTitle} id="pillars" />
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {d.innovation.pillars.map((p, i) => {
-              const v = getVenture(PILLAR_VENTURE[i]);
+            {n.pillars.map((p, i) => {
+              const v = getVenture(PILLAR_VENTURE[i])!;
               return (
-                <li key={p.title} className="reveal">
-                  <a href={v ? localePath(locale, `/group/${v.slug}/`) : "#"} className="panel panel-hover p-8 flex flex-col h-full">
-                    {v && <CompanyLogo src={v.logo} name={v.name} size={48} />}
-                    <h3 className="display-md text-ivory mt-6">{p.title}</h3>
-                    <p className="mt-3 text-sand leading-relaxed flex-1">{p.body}</p>
+                <li key={p.title}>
+                  <a href={localePath(locale, `/group/${v.slug}/`)} className="group card card-link p-7 flex flex-col h-full">
+                    <CompanyLogo src={v.logo} name={v.name} size={44} />
+                    <h3 className="display-md mt-5 group-hover:text-gold-light transition-colors">{p.title}</h3>
+                    <p className="mt-2 text-sand leading-relaxed flex-1">{p.body}</p>
                   </a>
                 </li>
               );
@@ -129,141 +131,175 @@ export function InnovationPage({ locale }: { locale: Locale }) {
           </ul>
         </div>
       </section>
-      <section className="section border-t border-gold/10" aria-labelledby="principles">
+      <section className="section section-alt" id="infrastructure" aria-labelledby="infrastructure-title">
         <div className="container-x">
-          <SectionHeading title={d.innovation.principlesTitle} id="principles" />
-          <ul className="grid md:grid-cols-2 gap-px bg-gold/12 border border-gold/12 rounded-2xl overflow-hidden">
-            {d.innovation.principles.map((p) => (
-              <li key={p.title} className="bg-night p-8 sm:p-10">
-                <h3 className="font-display text-2xl text-gold-light rtl:font-[var(--font-arabic)]">{p.title}</h3>
-                <p className="mt-3 text-sand leading-relaxed">{p.body}</p>
+          <SectionHeading title={n.infrastructureTitle} lead={n.infrastructureLead} id="infrastructure-title" />
+          <ol className="grid md:grid-cols-3 gap-4">
+            {n.infrastructure.map((x, i) => {
+              const v = getVenture(INFRA_VENTURE[i])!;
+              return (
+                <li key={x.title} className="card p-7 flex flex-col">
+                  <span className="block text-sm font-semibold text-gold tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="display-md mt-2">{x.title}</h3>
+                  <p className="mt-2 text-sand leading-relaxed flex-1">{x.body}</p>
+                  <TextLink href={localePath(locale, `/group/${v.slug}/`)} className="mt-5 text-sm">
+                    <span dir="ltr">{v.name}</span>
+                  </TextLink>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+      <section className="section" id="approach" aria-labelledby="approach-title">
+        <div className="container-x grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16">
+          <h2 id="approach-title" className="display-lg">
+            {n.principlesTitle}
+          </h2>
+          <ul className="divide-y divide-line border-y border-line">
+            {n.principles.map((p) => (
+              <li key={p.title} className="py-6 grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2 sm:gap-6">
+                <h3 className="display-md">{p.title}</h3>
+                <p className="text-sand leading-relaxed">{p.body}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
-      <CtaBand locale={locale} title={d.nav.pages.partnerships} body={d.pages.partnerships.lead} primary={{ label: d.partnerships.cta, href: mail(d.contact.inquiries[0].subject) }} />
+      <CtaBand alt locale={locale} title={d.nav.pages.partnerships} body={d.pages.partnerships.lead} primary={{ label: d.partnerships.cta, href: mailto(d.contact.inquiries[0].subject) }} secondary={{ label: d.nav.items.academy, href: pageHref(locale, "academy") }} />
     </>
   );
 }
 
 export function InvestmentPage({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
-  const m = d.pages.investment;
   const i = d.investment;
-  const { crumbs, script } = pageCrumbs(locale, "investment");
   return (
     <>
-      {script}
-      <PageHeader crumbs={crumbs} kicker={m.kicker} heading={m.heading} lead={m.lead} />
-      <section className="section" aria-labelledby="role">
-        <div className="container-x grid lg:grid-cols-2 gap-12 items-start">
-          <div className="reveal">
-            <h2 id="role" className="display-lg text-ivory">{i.roleTitle}</h2>
-            <p className="lead mt-6">{i.roleBody}</p>
+      <StandardHeader locale={locale} page="investment" />
+      <section className="section" id="approach" aria-labelledby="role">
+        <div className="container-x grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16">
+          <div>
+            <h2 id="role" className="display-lg">
+              {i.roleTitle}
+            </h2>
+            <p className="lead mt-5">{i.roleBody}</p>
           </div>
-          <ul className="space-y-4">
-            {i.approach.map((a) => (
-              <li key={a.title} className="reveal panel p-7">
-                <h3 className="display-md text-ivory">{a.title}</h3>
-                <p className="mt-2 text-sand">{a.body}</p>
+          <div>
+            <h3 className="eyebrow mb-2">{i.approachTitle}</h3>
+            <ul className="divide-y divide-line border-y border-line">
+              {i.approach.map((a) => (
+                <li key={a.title} className="py-6 grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2 sm:gap-6">
+                  <h4 className="display-md">{a.title}</h4>
+                  <p className="text-sand leading-relaxed">{a.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+      <ActivitySection locale={locale} alt />
+      <section className="section" id="opportunities" aria-labelledby="opportunities-title">
+        <div className="container-x">
+          <SectionHeading title={i.opportunitiesTitle} lead={i.opportunitiesBody} id="opportunities-title" />
+          <ul className="grid md:grid-cols-3 gap-4">
+            {i.opportunities.map((o) => (
+              <li key={o.title} className="card p-7">
+                <h3 className="display-md">{o.title}</h3>
+                <p className="mt-2 text-sand leading-relaxed">{o.body}</p>
               </li>
             ))}
           </ul>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={mailto(d.contact.inquiries[1].subject)} className="btn btn-primary">
+              {i.cta}
+            </a>
+            <a href={pageHref(locale, "partnerships")} className="btn btn-secondary">
+              {d.nav.items.partnerships}
+            </a>
+          </div>
         </div>
       </section>
-      <div className="border-t border-gold/10">
-        <ActivitySection locale={locale} />
-      </div>
-      <CtaBand
-        locale={locale}
-        title={i.opportunitiesTitle}
-        body={i.opportunitiesBody}
-        primary={{ label: i.cta, href: mail(d.contact.inquiries[1].subject) }}
-        secondary={{ label: d.nav.pages.group, href: pageHref(locale, "group") }}
-      />
+      <CtaBand alt locale={locale} title={d.nav.pages.group} body={d.pages.group.lead} primary={{ label: d.ui.viewAll, href: pageHref(locale, "group") }} secondary={{ label: d.nav.items.governance, href: pageHref(locale, "governance") }} />
     </>
   );
 }
 
 export function PartnershipsPage({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
-  const m = d.pages.partnerships;
   const p = d.partnerships;
-  const { crumbs, script } = pageCrumbs(locale, "partnerships");
   return (
     <>
-      {script}
-      <PageHeader crumbs={crumbs} kicker={m.kicker} heading={m.heading} lead={m.lead} />
+      <StandardHeader locale={locale} page="partnerships" />
       <section className="section" aria-labelledby="types">
         <div className="container-x">
           <SectionHeading title={p.typesTitle} id="types" />
           <ul className="grid md:grid-cols-2 gap-4">
             {p.types.map((t) => (
-              <li key={t.title} className="reveal panel p-8 sm:p-10">
-                <h3 className="display-md text-ivory">{t.title}</h3>
-                <p className="mt-3 text-sand leading-relaxed">{t.body}</p>
+              <li key={t.title} className="card p-7 sm:p-8">
+                <h3 className="display-md">{t.title}</h3>
+                <p className="mt-2 text-sand leading-relaxed">{t.body}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
-      <section className="section border-t border-gold/10" aria-labelledby="commit">
-        <div className="container-x grid lg:grid-cols-2 gap-12">
-          <h2 id="commit" className="display-lg text-ivory reveal">{p.principlesTitle}</h2>
-          <ol className="space-y-0 reveal">
+      <section className="section section-alt" aria-labelledby="commit">
+        <div className="container-x grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16">
+          <h2 id="commit" className="display-lg">
+            {p.principlesTitle}
+          </h2>
+          <ol className="border-t border-line">
             {p.principles.map((x, n) => (
-              <li key={x} className="flex gap-6 py-5 border-b border-gold/12">
-                <span className="font-display text-gold text-xl w-8 shrink-0" aria-hidden="true">{["I", "II", "III", "IV"][n]}</span>
+              <li key={x} className="flex gap-6 py-5 border-b border-line">
+                <span className="text-gold font-semibold tabular-nums w-7 shrink-0">{String(n + 1).padStart(2, "0")}</span>
                 <span className="text-ivory text-lg">{x}</span>
               </li>
             ))}
           </ol>
         </div>
       </section>
-      <CtaBand locale={locale} title={d.home.ctaTitle} body={d.home.ctaBody} primary={{ label: p.cta, href: mail(d.contact.inquiries[0].subject) }} />
+      <CtaBand locale={locale} title={d.home.contactTitle} body={d.pages.partnerships.lead} primary={{ label: p.cta, href: mailto(d.contact.inquiries[0].subject) }} secondary={{ label: d.nav.items.opportunities, href: pageHref(locale, "investment", "opportunities") }} />
     </>
   );
 }
 
 export function AcademyPage({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
-  const m = d.pages.academy;
   const a = d.academy;
-  const { crumbs, script } = pageCrumbs(locale, "academy");
+  const v = getVenture("toumai-academy")!;
   return (
     <>
-      {script}
-      <PageHeader
-        crumbs={crumbs}
-        kicker={m.kicker}
-        heading={m.heading}
-        lead={m.lead}
+      <StandardHeader
+        locale={locale}
+        page="academy"
         aside={
-          <div className="panel p-6 grid place-items-center w-40 h-40 sm:w-48 sm:h-48">
-            <CompanyLogo src="/logos/TAcademy.webp" name="Toumai Academy" size={112} />
+          <div className="card grid place-items-center w-36 h-36 sm:w-44 sm:h-44">
+            <CompanyLogo src={v.logo} name={v.name} size={104} />
           </div>
         }
       />
       <section className="section" aria-labelledby="program">
-        <div className="container-x grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 items-start">
-          <div className="reveal panel p-8">
-            <p className="kicker mb-3">{a.programNote}</p>
-            <h2 id="program" className="display-md text-ivory">{a.programTitle}</h2>
+        <div className="container-x grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-16 items-start">
+          <div>
+            <p className="eyebrow mb-3">{a.programNote}</p>
+            <h2 id="program" className="display-lg">
+              {a.programTitle}
+            </h2>
           </div>
-          <div className="reveal space-y-5 lead">
+          <div className="space-y-5 lead">
             {a.body.map((b) => (
               <p key={b.slice(0, 20)}>{b}</p>
             ))}
           </div>
         </div>
       </section>
-      <section className="section border-t border-gold/10" aria-labelledby="focus">
+      <section className="section section-alt" aria-labelledby="focus">
         <div className="container-x">
           <SectionHeading title={a.focusTitle} id="focus" />
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-gold/12 border border-gold/12 rounded-2xl overflow-hidden">
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {a.focus.map((f) => (
-              <li key={f.title} className="bg-night p-7">
+              <li key={f.title} className="card p-6">
                 <h3 className="font-semibold text-gold-light">{f.title}</h3>
                 <p className="mt-2 text-sand text-[0.95rem]">{f.body}</p>
               </li>
@@ -273,10 +309,10 @@ export function AcademyPage({ locale }: { locale: Locale }) {
       </section>
       <CtaBand
         locale={locale}
-        title={d.home.academyTitle}
+        title={d.nav.items.academy}
         body={d.home.academyBody}
-        primary={{ label: a.cta, href: mail("Toumai Academy") }}
-        secondary={{ label: d.nav.pages.careers, href: pageHref(locale, "careers") }}
+        primary={{ label: a.cta, href: mailto("Toumai Academy") }}
+        secondary={{ label: d.nav.items.careers, href: pageHref(locale, "careers") }}
       />
     </>
   );
