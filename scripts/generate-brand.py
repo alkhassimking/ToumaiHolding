@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 LIGHT = Image.open(P("public/logos/Toumai Holding.png")).convert("RGBA")  # white & gold
 NAVY = Image.open(P("public/logos/Favicon.png")).convert("RGBA")  # navy & gold
-BG = (10, 9, 7)
+BG = (10, 21, 38)
 GOLD = (212, 175, 55)
 FONTS = {
     "display": os.environ.get("FONT_DISPLAY", "/tmp/cormorant-garamond-latin-600-normal.ttf"),

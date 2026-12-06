@@ -75,10 +75,10 @@ export default function EcosystemMap({ hub, hubSub, hint, learnMore, clusters, v
 
           {/* Hub */}
           <g>
-            <circle cx={C} cy={C} r={64} fill="#110f0c" stroke="rgba(212,175,55,.6)" />
+            <circle cx={C} cy={C} r={64} fill="#0f1d33" stroke="rgba(212,175,55,.6)" />
             <circle cx={C} cy={C} r={64} fill="none" stroke="rgba(212,175,55,.5)" className="eco-pulse" />
             <text x={C} y={C - 6} textAnchor="middle" fill="#f0d78c" fontSize="30" fontFamily="var(--font-display)" letterSpacing="5">TOUMAI</text>
-            <text x={C} y={C + 24} textAnchor="middle" fill="#c9bfa9" fontSize="14" fontFamily="var(--font-sans)">{hubSub}</text>
+            <text x={C} y={C + 24} textAnchor="middle" fill="#d3d9e3" fontSize="14" fontFamily="var(--font-sans)">{hubSub}</text>
           </g>
 
           {/* Clusters */}
@@ -88,7 +88,7 @@ export default function EcosystemMap({ hub, hubSub, hint, learnMore, clusters, v
               <g key={c.id}>
                 <circle cx={c.x} cy={c.y} r={on ? 12 : 9} fill={on ? "#f0d78c" : "#d4af37"} />
                 {on && (
-                  <text x={c.x} y={c.y + (c.y > C ? 36 : -22)} textAnchor="middle" fill="#f5f0e6" fontSize="18" fontFamily="var(--font-sans)" fontWeight="600" stroke="#0a0907" strokeWidth="6" paintOrder="stroke">
+                  <text x={c.x} y={c.y + (c.y > C ? 36 : -22)} textAnchor="middle" fill="#f5f0e6" fontSize="18" fontFamily="var(--font-sans)" fontWeight="600" stroke="#0a1526" strokeWidth="6" paintOrder="stroke">
                     {c.title}
                   </text>
                 )}
@@ -114,9 +114,9 @@ export default function EcosystemMap({ hub, hubSub, hint, learnMore, clusters, v
                 aria-label={`${v.name} — ${v.sector}`}
               >
                 <circle cx={v.x} cy={v.y} r={30} fill="transparent" />
-                <circle className="ring" cx={v.x} cy={v.y} r={on ? 19 : 15} fill="#0a0907" stroke={on ? "#f0d78c" : "rgba(212,175,55,.7)"} strokeWidth={on ? 3 : 2} />
+                <circle className="ring" cx={v.x} cy={v.y} r={on ? 19 : 15} fill="#0a1526" stroke={on ? "#f0d78c" : "rgba(212,175,55,.7)"} strokeWidth={on ? 3 : 2} />
                 <circle cx={v.x} cy={v.y} r={4.5} fill={on ? "#f0d78c" : "#d4af37"} />
-                <text x={v.x + dx} y={v.y + dy} textAnchor={anchor} fill={on ? "#ffffff" : "#f5f0e6"} fontSize="27" fontFamily="var(--font-sans)" fontWeight="600" stroke="#0a0907" strokeWidth="5" paintOrder="stroke">
+                <text x={v.x + dx} y={v.y + dy} textAnchor={anchor} fill={on ? "#ffffff" : "#f5f0e6"} fontSize="27" fontFamily="var(--font-sans)" fontWeight="600" stroke="#0a1526" strokeWidth="5" paintOrder="stroke">
                   {v.name}
                 </text>
               </a>

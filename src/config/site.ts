@@ -65,7 +65,7 @@ export const ASSETS = {
   logo: "/brand/toumai-symbol.webp",
   logoPng: "/brand/toumai-symbol.png",
   /** Open Graph image per language: /brand/og-{locale}.jpg */
-  version: "20261205b",
+  version: "20261206a",
 } as const;
 
-export const THEME_COLOR = "#0a0907";
+export const THEME_COLOR = "#0a1526";
