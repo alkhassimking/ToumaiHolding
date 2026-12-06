@@ -13,7 +13,8 @@ export default function Footer({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   const year = new Date().getFullYear();
   const heading = "eyebrow mb-4";
-  const link = "inline-block py-1 text-sand hover:text-gold-light transition-colors text-[0.94rem] leading-snug";
+  const tone = "text-sand hover:text-gold-light transition-colors text-[0.94rem] leading-snug";
+  const link = `inline-block py-1 ${tone}`;
   const icon = "w-4 h-4 text-gold shrink-0";
 
   return (
@@ -82,14 +83,14 @@ export default function Footer({ locale }: { locale: Locale }) {
                 <span lang="fr">{LEGAL.address.full}</span>
               </p>
               <p>
-                <a href={`mailto:${CONTACT.email}`} className={`flex gap-3 items-center ${link}`}>
+                <a href={`mailto:${CONTACT.email}`} className={`flex gap-3 items-center py-1 ${tone}`}>
                   <Mail className={icon} strokeWidth={1.75} aria-hidden="true" />
                   <span className="ltr">{CONTACT.email}</span>
                 </a>
               </p>
               {CONTACT.phones.map((ph) => (
                 <p key={ph.href}>
-                  <a href={ph.href} className={`flex gap-3 items-center ${link}`}>
+                  <a href={ph.href} className={`flex gap-3 items-center py-1 ${tone}`}>
                     <Phone className={icon} strokeWidth={1.75} aria-hidden="true" />
                     <span className="ltr">{ph.display}</span>
                   </a>
